@@ -1,0 +1,121 @@
+/* DARKHAN INDIVIDUAL STUDENT DESIGN */
+
+/* Hide the old random name banner only on individual page */
+body.dh-individual-page-active #dhStudentBanner {
+    display: none !important;
+}
+
+/* Big student name at upper right of lesson content */
+#content .dh-individual-banner {
+    width: min(100%, 580px);
+    margin: 0 0 28px auto !important;
+    padding: 22px 25px !important;
+
+    background: #356b96 !important;
+    background-image: none !important;
+
+    border: 3px solid #ffe09b !important;
+    border-radius: 19px !important;
+
+    box-shadow: 0 8px 26px #0005 !important;
+
+    text-align: center !important;
+    opacity: 1 !important;
+}
+
+#content .dh-banner-label {
+    display: block;
+    color: #ffe5ab !important;
+
+    font-size: 18px !important;
+    font-weight: 900 !important;
+    line-height: 1.5 !important;
+}
+
+#content .dh-banner-name {
+    display: block;
+    color: #ffffff !important;
+
+    font-size: clamp(38px, 4vw, 60px) !important;
+    font-weight: 900 !important;
+
+    margin: 10px 0 !important;
+    line-height: 1.2 !important;
+    overflow-wrap: anywhere;
+}
+
+#content .dh-banner-position {
+    color: #d3efff !important;
+    font-size: 19px !important;
+    font-weight: 800 !important;
+}
+
+/* Next student button is on the LEFT sidebar */
+.dh-individual-controls {
+    padding: 17px !important;
+    margin-bottom: 17px !important;
+
+    background: #254b6c !important;
+    border: 2px solid #91cff7 !important;
+    border-radius: 16px !important;
+}
+
+.dh-individual-controls[hidden] {
+    display: none !important;
+}
+
+.dh-individual-controls h3 {
+    margin: 0 0 10px !important;
+    color: #ffe09b !important;
+    font-size: 19px !important;
+    font-weight: 900 !important;
+}
+
+.dh-individual-position {
+    color: #ffffff !important;
+    font-size: 19px !important;
+    font-weight: 800 !important;
+    overflow-wrap: anywhere;
+}
+
+.dh-next-student {
+    width: 100% !important;
+    padding: 15px !important;
+
+    background: #1c7056 !important;
+    color: white !important;
+    border: 2px solid #9bffd1 !important;
+    border-radius: 12px !important;
+
+    font-size: 19px !important;
+    font-weight: 900 !important;
+    cursor: pointer;
+}
+
+.dh-next-student:disabled {
+    opacity: .45;
+    cursor: not-allowed;
+}
+
+/* Highlight the current question */
+#content .question.dh-active-question {
+    background: #35678f !important;
+    border: 3px solid #ffe09b !important;
+    box-shadow: 0 0 0 3px #ffe09b25 !important;
+}
+
+/* Hide only the attendance team's split button */
+#darkhanAttendance button.dh-team-split-hidden {
+    display: none !important;
+}
+
+@media (max-width: 700px) {
+    #content .dh-individual-banner {
+        width: 100%;
+        padding: 15px !important;
+    }
+
+    #content .dh-banner-name {
+        font-size: 35px !important;
+    }
+}
