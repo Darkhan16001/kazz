@@ -1,0 +1,242 @@
+/* DARKHAN CLASSROOM UPGRADE */
+
+/* Large timer frame */
+.dh-time-box {
+  background: #244664 !important;
+  border: 2px solid #96d8ff !important;
+  border-radius: 20px !important;
+  padding: 20px !important;
+  margin-bottom: 20px !important;
+  box-shadow: 0 7px 25px #0004 !important;
+}
+
+.dh-time-box #timer {
+  font-size: clamp(45px, 4vw, 68px) !important;
+  font-weight: 900 !important;
+  color: #ffdc92 !important;
+  line-height: 1.3 !important;
+}
+
+.dh-time-box .dh-remaining {
+  color: #b0ffdb !important;
+  font-weight: 800 !important;
+  font-size: 17px !important;
+}
+
+.dh-city-clock {
+  margin-top: 20px;
+  padding: 16px;
+  border: 2px solid #80c8ff;
+  border-radius: 15px;
+  background: #102b45;
+}
+
+.dh-clock-label {
+  color: #ffe098;
+  font-size: 14px;
+  font-weight: 900;
+  letter-spacing: 1px;
+}
+
+.dh-clock-value {
+  display: block;
+  color: #fff;
+  font-size: clamp(25px, 2.5vw, 37px);
+  font-weight: 900;
+  font-variant-numeric: tabular-nums;
+}
+
+/* Selected student: upper right */
+.dh-student-banner {
+  position: fixed;
+  z-index: 1200;
+  top: 110px;
+  right: 20px;
+  width: min(390px, calc(100vw - 40px));
+  padding: 18px 24px;
+  text-align: center;
+  background: #254f74;
+  border: 3px solid #ffdc8c;
+  border-radius: 18px;
+  box-shadow: 0 12px 35px #0008;
+  pointer-events: none;
+}
+
+.dh-student-banner[hidden] {
+  display: none !important;
+}
+
+.dh-student-banner span {
+  display: block;
+  color: #ffe3a0;
+  font-weight: 900;
+  font-size: 13px;
+  margin-bottom: 7px;
+}
+
+.dh-selected-name {
+  color: #fff;
+  font-size: clamp(32px, 3.1vw, 52px);
+  font-weight: 900;
+  overflow-wrap: anywhere;
+}
+
+/* New team game */
+#content .card.dh-game-mode > :not(#dhGameArena) {
+  display: none !important;
+}
+
+#content .dh-game-arena {
+  padding: 20px;
+  border: 2px solid #90d5ff;
+  background: #183754;
+  border-radius: 20px;
+  min-height: 440px;
+}
+
+.dh-team-scores {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+  margin-bottom: 26px;
+}
+
+.dh-team-score {
+  border: 1px solid #86c5ef;
+  border-radius: 12px;
+  background: #2c5778;
+  padding: 13px;
+  color: #fff;
+  font-weight: 900;
+  text-align: center;
+}
+
+.dh-task-header {
+  display: flex;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 12px;
+  align-items: center;
+  margin-bottom: 24px;
+  color: #f9e4b9;
+  font-size: 19px;
+  font-weight: 800;
+}
+
+.dh-current-team {
+  display: inline-block;
+  padding: 12px 20px;
+  background: #1f654d;
+  border: 2px solid #a3ffd2;
+  border-radius: 12px;
+  color: #fff;
+  font-size: 23px;
+  font-weight: 900;
+}
+
+.dh-category {
+  color: #ffe099;
+  font-size: 21px;
+  font-weight: 900;
+  letter-spacing: 1px;
+}
+
+#content .dh-task-text {
+  color: #fff !important;
+  font-size: clamp(26px, 3vw, 43px) !important;
+  font-weight: 900 !important;
+  line-height: 1.5 !important;
+  margin: 22px 0 !important;
+  padding: 25px !important;
+  border-radius: 18px !important;
+  border: 2px solid #a5dcff !important;
+  background: #315c80 !important;
+}
+
+.dh-round-status {
+  color: #b3e9ff !important;
+  font-weight: 900 !important;
+}
+
+.dh-task-feedback {
+  padding: 15px;
+  font-size: 22px;
+  font-weight: 900;
+  color: #b4ffda;
+}
+
+.dh-game-controls {
+  border: 2px solid #8acdfa !important;
+  border-radius: 16px !important;
+  padding: 15px !important;
+  background: #1b3e5c !important;
+}
+
+.dh-game-controls h3 {
+  color: #ffe099 !important;
+  font-weight: 900 !important;
+}
+
+.dh-game-controls p {
+  font-weight: 800 !important;
+}
+
+.dh-game-actions {
+  display: grid;
+  gap: 10px;
+}
+
+.dh-game-controls button {
+  width: 100%;
+  text-align: left;
+  padding: 14px;
+  font-size: 17px;
+  font-weight: 900;
+  border-radius: 11px;
+  color: #fff;
+  background: #35658b;
+  border: 1px solid #93d0f5;
+}
+
+.dh-game-controls button:disabled {
+  opacity: .5;
+  cursor: not-allowed;
+}
+
+.dh-game-controls .dh-next-task {
+  background: #186c54;
+  border-color: #9affd3;
+  margin-top: 10px;
+}
+
+.dh-game-controls .dh-reset-game {
+  margin-top: 12px;
+  background: #59432f;
+  border-color: #e5c18b;
+}
+
+.dh-game-hint {
+  color: #c4eaff !important;
+  font-size: 14px !important;
+}
+
+@media (max-width: 700px) {
+  .dh-student-banner {
+    top: 8px;
+    right: 8px;
+    width: min(280px, calc(100vw - 16px));
+    padding: 9px 12px;
+  }
+
+  .dh-selected-name {
+    font-size: 28px;
+  }
+
+  .dh-team-scores {
+    grid-template-columns: 1fr;
+  }
+
+  #content .dh-game-arena {
+    padding: 12px;
+  }
+}
