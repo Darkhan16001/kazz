@@ -85,6 +85,33 @@
   }));
 
   let studentIndex = 0;
+let randomOrder = [];
+let attendanceSnapshot = "";
+
+function shuffleStudents(list) {
+  const result = [...list];
+
+  for (let i = result.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+
+    [result[i], result[j]] = [result[j], result[i]];
+  }
+
+  return result;
+}
+
+function getRandomOrder() {
+  const present = presentStudents();
+  const signature = JSON.stringify(present);
+
+  if (signature !== attendanceSnapshot) {
+    randomOrder = shuffleStudents(present);
+    attendanceSnapshot = signature;
+    studentIndex = 0;
+  }
+
+  return randomOrder;
+}
   let wasActive = false;
 
   function presentStudents() {
@@ -168,10 +195,16 @@
     sidebar.prepend(controls);
 
     next.addEventListener("click", () => {
-      const present = presentStudents();
+      const present = getRandomOrder();
       if (!present.length) return;
 
-      studentIndex = (studentIndex + 1) % present.length;
+      studentIndex++;
+
+      if (studentIndex >= present.length) {
+        randomOrder = shuffleStudents(presentStudents());
+        studentIndex = 0;
+      }
+
       show();
     });
 
@@ -196,7 +229,7 @@
       const card = content.querySelector(".card");
       if (!card) return;
 
-      const present = presentStudents();
+      const present = getRandomOrder();
 
       let panel = document.getElementById("dhOneTaskPanel");
 
@@ -263,6 +296,8 @@
 
       if (active && !wasActive) {
         studentIndex = 0;
+        randomOrder = shuffleStudents(presentStudents());
+        attendanceSnapshot = JSON.stringify(presentStudents());
       }
 
       wasActive = active;
