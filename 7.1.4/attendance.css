@@ -1,0 +1,127 @@
+/* DARKHAN_ATTENDANCE_V1 */
+.dh-attendance {
+  padding: 18px 12px;
+  margin-bottom: 20px;
+  border: 1px solid #526d88;
+  border-radius: 16px;
+  background: #10243c;
+  color: #f5f9ff;
+  font-family: "Segoe UI", Arial, sans-serif;
+}
+
+.dh-attendance h3 {
+  margin: 0 0 12px;
+  font-size: 19px;
+  color: #f3c779;
+}
+
+.dh-counter {
+  font-weight: 700;
+  font-size: 14px;
+  margin-bottom: 12px;
+}
+
+.dh-student-list {
+  display: grid;
+  gap: 5px;
+  max-height: 430px;
+  overflow-y: auto;
+  padding-right: 4px;
+}
+
+.dh-student-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 8px 9px;
+  border-radius: 10px;
+  background: #1d3855;
+  font-size: 14px;
+}
+
+.dh-student-row.dh-absent {
+  opacity: .65;
+}
+
+.dh-absent span {
+  text-decoration: line-through;
+}
+
+.dh-attendance button {
+  cursor: pointer;
+  border-radius: 9px;
+  border: 1px solid #526d88;
+  background: #274764;
+  color: #fff;
+  padding: 9px 12px;
+  font-weight: 700;
+}
+
+.dh-attendance button:focus-visible {
+  outline: 3px solid #f3c779;
+  outline-offset: 2px;
+}
+
+.dh-attendance .dh-remove {
+  flex: 0 0 auto;
+  color: #ffd0d0;
+  background: #682c39;
+}
+
+.dh-attendance .dh-restore {
+  flex: 0 0 auto;
+  color: #a6f5cf;
+  background: #195341;
+  font-size: 12px;
+}
+
+.dh-attendance-actions {
+  display: grid;
+  gap: 8px;
+  margin-top: 15px;
+}
+
+.dh-attendance-actions button {
+  text-align: left;
+}
+
+.dh-attendance .dh-reset {
+  color: #f3c779;
+}
+
+.dh-attendance-result {
+  padding-top: 14px;
+  font-size: 14px;
+  overflow-wrap: anywhere;
+}
+
+.dh-team {
+  border-top: 1px solid #526d88;
+  padding: 10px 0;
+}
+
+.dh-team p {
+  margin: 5px 0;
+  line-height: 1.6;
+}
+
+.dh-standalone-panel {
+  position: fixed;
+  top: 20px;
+  left: 12px;
+  width: 310px;
+  max-height: calc(100vh - 40px);
+  overflow-y: auto;
+  z-index: 1000;
+}
+
+@media (max-width: 950px) {
+  .dh-standalone-panel {
+    position: relative;
+    top: auto;
+    left: auto;
+    width: 100%;
+    max-height: none;
+  }
+}
