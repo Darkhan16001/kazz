@@ -1,0 +1,111 @@
+/* DARKHAN EXTENDED NOTEBOOK DESIGN */
+
+#content .dh-expanded-notes {
+    margin: 28px 0;
+    padding: 25px;
+    background: #193651 !important;
+    border: 3px solid #8bcfff !important;
+    border-radius: 22px;
+    box-shadow: 0 8px 30px #0005;
+}
+
+#content .dh-expanded-notes > h2 {
+    color: #ffe09b !important;
+    font-weight: 900 !important;
+    font-size: clamp(25px, 2.5vw, 35px) !important;
+    margin-bottom: 18px;
+}
+
+#content .dh-expanded-notes .dh-notes-intro {
+    background: #305978 !important;
+    color: #ffffff !important;
+    border: 2px solid #9cd9ff !important;
+    border-radius: 15px;
+    padding: 19px !important;
+    font-size: clamp(18px, 1.5vw, 22px) !important;
+    font-weight: 700 !important;
+    line-height: 1.8 !important;
+}
+
+#content .dh-note-block {
+    background: #285071 !important;
+    background-image: none !important;
+    border: 2px solid #85c7f4 !important;
+    border-left: 7px solid #b4e7ff !important;
+    border-radius: 17px;
+    padding: 22px;
+    margin: 20px 0;
+    box-shadow: 0 5px 20px #0003;
+}
+
+#content .dh-note-block h3 {
+    color: #ffdb91 !important;
+    font-weight: 900 !important;
+    font-size: clamp(22px, 2vw, 29px) !important;
+    line-height: 1.45 !important;
+    margin: 0 0 14px !important;
+}
+
+#content .dh-note-block p {
+    background: #365e7e !important;
+    background-image: none !important;
+    color: #ffffff !important;
+    border: 1px solid #a2dcff !important;
+    border-radius: 13px;
+    padding: 18px 21px !important;
+    margin: 0 !important;
+
+    font-size: clamp(19px, 1.65vw, 24px) !important;
+    font-weight: 700 !important;
+    line-height: 1.9 !important;
+    opacity: 1 !important;
+    box-shadow: none !important;
+}
+
+#content .dh-note-ending {
+    background: #235747 !important;
+    border: 2px solid #91f1c8 !important;
+    border-radius: 16px;
+    padding: 20px;
+    margin-top: 25px;
+}
+
+#content .dh-note-ending strong {
+    color: #baffdc !important;
+    font-size: 23px !important;
+    font-weight: 900 !important;
+}
+
+#content .dh-note-ending p {
+    background: transparent !important;
+    color: #ffffff !important;
+    font-size: 20px !important;
+    font-weight: 700 !important;
+    line-height: 1.8 !important;
+    border: 0 !important;
+    padding: 0 !important;
+    margin: 12px 0 0 !important;
+    box-shadow: none !important;
+}
+
+@media (max-width: 700px) {
+    #content .dh-expanded-notes {
+        padding: 14px;
+    }
+
+    #content .dh-note-block {
+        padding: 14px;
+    }
+
+    #content .dh-note-block p {
+        padding: 15px !important;
+        font-size: 18px !important;
+    }
+}
+
+@media print {
+    #content .dh-note-block {
+        break-inside: avoid;
+        box-shadow: none !important;
+    }
+}
