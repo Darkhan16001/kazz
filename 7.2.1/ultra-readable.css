@@ -1,0 +1,253 @@
+/* DARKHAN ULTRA READABLE V1 */
+
+/* Барлық сабақтағы мәтіндер */
+#content,
+#content p,
+#content li,
+#content td,
+#content blockquote,
+#content .card,
+#content .dh-text-frame {
+    color: #FFFFFF !important;
+    font-family: "Segoe UI", Arial, sans-serif !important;
+    font-weight: 700 !important;
+    letter-spacing: 0.15px !important;
+    line-height: 1.85 !important;
+}
+
+/* Ірі түсіндірме мәтіндері */
+#content p,
+#content li {
+    font-size: clamp(19px, 1.7vw, 25px) !important;
+}
+
+/* Барлық негізгі мәтін рамкалары */
+#content .dh-text-frame,
+#content .card > p,
+#content .card > ul,
+#content .card > ol {
+    background: #315C81 !important;
+    background-image: none !important;
+    color: #FFFFFF !important;
+
+    border: 2px solid #A3DFFF !important;
+    border-left: 7px solid #C0EBFF !important;
+    border-radius: 17px !important;
+
+    padding: 22px 25px !important;
+    margin: 16px 0 25px !important;
+
+    font-weight: 700 !important;
+    line-height: 1.85 !important;
+
+    box-shadow: 0 6px 20px #091522 !important;
+    opacity: 1 !important;
+}
+
+/* Түсіндірме бөлімдерінің фоны */
+#content .dh-section-frame,
+#content .theory-block,
+#content .theory-section,
+#content .explanation-block {
+    background: #244665 !important;
+    background-image: none !important;
+    border: 2px solid #83BCE5 !important;
+    opacity: 1 !important;
+}
+
+/* Негізгі карточка */
+#content .card {
+    background: #1C3651 !important;
+    background-image: none !important;
+    border: 2px solid #5E94BF !important;
+    border-radius: 20px !important;
+    opacity: 1 !important;
+}
+
+/* Тақырыптар анық көрінсін */
+#content h2 {
+    color: #FFFFFF !important;
+    font-weight: 900 !important;
+    text-shadow: none !important;
+}
+
+#content h3,
+#content h4 {
+    color: #FFDA87 !important;
+    font-weight: 900 !important;
+    text-shadow: none !important;
+}
+
+/* Конспекттің қою фоны */
+#content .notebook,
+#content .notes,
+#content .note-card {
+    background: #294E70 !important;
+    background-image: none !important;
+    border: 2px solid #98D4FF !important;
+    opacity: 1 !important;
+}
+
+#content .notebook p {
+    background: #365F82 !important;
+    background-image: none !important;
+    color: #FFFFFF !important;
+    border: 1px solid #A3DFFF !important;
+    padding: 17px !important;
+    border-radius: 12px !important;
+    font-weight: 700 !important;
+}
+
+/* Тапсырмалар: қою жасыл */
+#content .writing-task,
+#content .task-card,
+#content .exercise,
+#content .task {
+    background: #205847 !important;
+    background-image: none !important;
+    color: #FFFFFF !important;
+    border: 2px solid #A0F4C8 !important;
+    border-left: 7px solid #B7FFDD !important;
+    border-radius: 17px !important;
+    padding: 22px !important;
+    opacity: 1 !important;
+}
+
+#content .writing-task strong,
+#content .task-card strong {
+    color: #C4FFE3 !important;
+    font-weight: 900 !important;
+}
+
+/* Сұрақтар: қою көк */
+#content .question,
+#content .quiz-question,
+#content .statement {
+    background: #305B80 !important;
+    background-image: none !important;
+    color: #FFFFFF !important;
+    border: 2px solid #A7DCFF !important;
+    border-radius: 16px !important;
+    padding: 21px !important;
+    opacity: 1 !important;
+}
+
+/* Маңызды анықтамалар: алтын түсті */
+#content .notice,
+#content .highlight,
+#content .definition,
+#content .info-box {
+    background: #594727 !important;
+    background-image: none !important;
+    border: 2px solid #FFD98C !important;
+    color: #FFFFFF !important;
+    border-radius: 16px !important;
+    padding: 21px !important;
+    opacity: 1 !important;
+}
+
+/* Командалық ойын */
+#content .team,
+#content .game-box,
+#content .game-card {
+    background: #254767 !important;
+    background-image: none !important;
+    border: 2px solid #98CFF8 !important;
+    color: #FFFFFF !important;
+    opacity: 1 !important;
+}
+
+/* Жауаптар */
+#content .answer,
+#content .solution {
+    background: #23614B !important;
+    background-image: none !important;
+    color: #FFFFFF !important;
+    border: 2px solid #A0F4C8 !important;
+    opacity: 1 !important;
+}
+
+/* Қос рамканы болдырмау */
+#content :is(
+    .writing-task,
+    .question,
+    .quiz-question,
+    .statement,
+    .notice,
+    .highlight,
+    .team,
+    .game-box,
+    .task-card
+) > .dh-text-frame {
+    background: transparent !important;
+    border: 0 !important;
+    padding: 0 !important;
+    box-shadow: none !important;
+}
+
+/* Кесте */
+#content th {
+    background: #32658F !important;
+    color: #FFFFFF !important;
+    font-weight: 900 !important;
+}
+
+#content td {
+    background: #315979 !important;
+    color: #FFFFFF !important;
+    font-weight: 700 !important;
+}
+
+#content th,
+#content td {
+    border: 2px solid #93C8EC !important;
+    padding: 15px !important;
+}
+
+/* Батырмалардың мәтіні */
+#content button,
+#controlPanel button,
+.sidebar button {
+    font-weight: 800 !important;
+    font-size: 16px !important;
+}
+
+/* Сол жақ панель */
+#controlPanel,
+.sidebar {
+    background-color: #142D47 !important;
+    color: #FFFFFF !important;
+}
+
+#controlPanel h3,
+.sidebar h3 {
+    color: #FFDA87 !important;
+    font-weight: 900 !important;
+}
+
+/* Бұлыңғыр жазуларды анықтау */
+#content strong,
+#content b {
+    font-weight: 900 !important;
+}
+
+@media (max-width: 700px) {
+    #content p,
+    #content li {
+        font-size: 19px !important;
+    }
+
+    #content .dh-text-frame,
+    #content .card > p,
+    #content .card > ul,
+    #content .card > ol {
+        padding: 15px !important;
+    }
+}
+
+@media print {
+    #content p,
+    #content li {
+        color: #111111 !important;
+    }
+}
