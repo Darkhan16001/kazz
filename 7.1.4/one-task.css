@@ -1,138 +1,130 @@
-/* DARKHAN ONE STUDENT ONE TASK V3 */
+/* DARKHAN RANDOM V4 DESIGN */
 
-/* Жеке тапсырмада ескі бет мазмұнын жасыр */
-body.dh-one-task-active #content .card > :not(#dhOneTaskPanel) {
+/* Only the randomized student and one task remain visible. */
+body.dh-v4-active #content > :not(#dhV4Panel) {
     display: none !important;
 }
 
-/* Ескі екі баннерді жасыр */
-body.dh-one-task-active #dhStudentBanner,
-body.dh-one-task-active #dhIndividualStudent,
-body.dh-one-task-active #dhSoloStudent {
+body.dh-v4-active #content {
+    display: block !important;
+}
+
+.dh-v4-old,
+.dh-v4-controls[hidden] {
     display: none !important;
 }
 
-/* Тек жаңа басқару батырмасы */
-.dh-one-task-controls {
-    padding: 19px !important;
-    border: 2px solid #9fdcff !important;
-    background: #285577 !important;
-    border-radius: 18px !important;
-    margin-bottom: 18px !important;
-}
-
-.dh-one-task-controls[hidden] {
-    display: none !important;
-}
-
-.dh-one-task-controls h3 {
-    font-size: 21px !important;
-    font-weight: 900 !important;
-    color: #ffe09a !important;
-}
-
-.dh-one-task-status {
+.dh-v4-controls {
+    padding: 20px !important;
+    margin-bottom: 20px !important;
+    background: #2c5b7e !important;
+    border: 3px solid #9edfff !important;
+    border-radius: 20px !important;
     color: #ffffff !important;
-    font-weight: 900 !important;
-    font-size: 19px !important;
 }
 
-.dh-one-task-next {
+.dh-v4-controls h3 {
+    font-size: 24px !important;
+    font-weight: 900 !important;
+    color: #ffe2a0 !important;
+}
+
+.dh-v4-status {
+    color: #ffffff !important;
+    font-size: 22px !important;
+    font-weight: 900 !important;
+}
+
+.dh-v4-next {
     width: 100% !important;
-    background: #187356 !important;
-    color: #ffffff !important;
-    border: 2px solid #a6ffda !important;
-    border-radius: 12px !important;
     padding: 17px !important;
-    font-size: 20px !important;
+    background: #187659 !important;
+    border: 3px solid #a5ffd6 !important;
+    border-radius: 14px !important;
+    color: white !important;
+    font-size: 21px !important;
     font-weight: 900 !important;
     cursor: pointer;
 }
 
-.dh-one-task-next:disabled {
-    opacity: .5;
+.dh-v4-next:disabled {
+    opacity: .45 !important;
 }
 
-/* Оң жақтағы жалғыз тапсырма */
-#content .dh-one-task-panel {
+#dhV4Panel.dh-v4-panel {
     display: block !important;
     width: 100% !important;
-    min-height: 420px;
-
-    padding: 28px !important;
-    margin: 0 !important;
-
-    background: #284d6f !important;
-    border: 3px solid #a5deff !important;
-    border-radius: 22px !important;
+    padding: 30px !important;
+    background: #284f71 !important;
+    border: 3px solid #a5e1ff !important;
+    border-radius: 24px !important;
     box-shadow: 0 10px 30px #0005 !important;
-
-    opacity: 1 !important;
+    text-align: center !important;
 }
 
-#content .dh-one-task-label {
+#dhV4Panel .dh-v4-label {
     display: block !important;
-    text-align: center;
-    color: #ffe3a2 !important;
-    font-size: 20px !important;
+    color: #ffe4a4 !important;
+    font-size: 22px !important;
     font-weight: 900 !important;
 }
 
-#content .dh-one-task-name {
+#dhV4Panel .dh-v4-name {
     display: block !important;
-    text-align: center;
-
+    margin: 14px 0 !important;
     color: #ffffff !important;
-    font-size: clamp(44px, 5vw, 70px) !important;
+    font-size: clamp(42px, 5vw, 70px) !important;
     font-weight: 900 !important;
-    margin: 10px 0 !important;
+    line-height: 1.2 !important;
 }
 
-#content .dh-one-task-progress {
+#dhV4Panel .dh-v4-count {
     display: block !important;
-    text-align: center;
-    color: #d5efff !important;
-    font-size: 19px !important;
+    color: #d5f1ff !important;
+    font-size: 22px !important;
     font-weight: 900 !important;
 }
 
-#content .dh-one-task-number {
-    margin: 28px 0 10px !important;
-    color: #ffdc93 !important;
-    font-size: 23px !important;
+#dhV4Panel .dh-v4-task-index {
+    display: block !important;
+    margin-top: 30px !important;
+    color: #ffdfa0 !important;
+    font-size: 25px !important;
     font-weight: 900 !important;
 }
 
-#content .dh-one-task-question {
+#dhV4Panel .dh-v4-question {
     color: #ffffff !important;
-    font-size: clamp(25px, 2.5vw, 39px) !important;
+    background: #3b7197 !important;
+    border: 3px solid #b3e8ff !important;
+    border-radius: 18px !important;
+    padding: 25px !important;
+    font-size: clamp(25px, 2.5vw, 38px) !important;
     font-weight: 900 !important;
-    line-height: 1.55 !important;
-
-    padding: 23px !important;
-    border: 2px solid #aadfff !important;
-    border-radius: 17px !important;
-    background: #37698e !important;
+    line-height: 1.6 !important;
 }
 
-#content .dh-one-task-instruction {
+#dhV4Panel .dh-v4-method {
     color: #ffffff !important;
-    font-size: clamp(20px, 1.8vw, 26px) !important;
-    font-weight: 800 !important;
-
-    border: 2px solid #9ff2c9 !important;
+    background: #256448 !important;
+    border: 2px solid #a6ffd0 !important;
     border-radius: 15px !important;
-    background: #215744 !important;
     padding: 20px !important;
-    line-height: 1.7 !important;
+    font-size: 23px !important;
+    font-weight: 800 !important;
+    line-height: 1.6 !important;
 }
 
 @media (max-width: 700px) {
-    #content .dh-one-task-panel {
+    #dhV4Panel.dh-v4-panel {
         padding: 15px !important;
     }
 
-    #content .dh-one-task-name {
-        font-size: 39px !important;
+    #dhV4Panel .dh-v4-name {
+        font-size: 38px !important;
+    }
+
+    #dhV4Panel .dh-v4-question {
+        font-size: 24px !important;
     }
 }

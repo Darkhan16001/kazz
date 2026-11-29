@@ -1,6 +1,8 @@
-/* DARKHAN: ONE STUDENT = ONE TASK, V3 */
+/* DARKHAN RANDOM V4 ACTIVE */
 (() => {
   "use strict";
+
+  console.info("DARKHAN RANDOM V4 ACTIVE");
 
   const students = [
     "Рамазан", "Тұрғанжан", "Нұрай", "Әлқуат",
@@ -13,49 +15,49 @@
 
   const subjects = {
     "7.1.1": [
-      "Қоғамдық-саяси ойдың анықтамасын жаз және оның екі белгісін анықта.",
-      "Әл-Фарабидің қайырымды қала идеясындағы үш маңызды қағиданы көрсет.",
-      "Жүсіп Баласағұнидің «Құтты білік» еңбегіндегі негізгі құндылықтарды анықта.",
-      "Орхон жазбаларындағы ел бірлігі идеясын екі тарихи дерекпен түсіндір.",
+      "Қоғамдық-саяси ойдың анықтамасын жаз және екі белгісін анықта.",
+      "Әл-Фарабидің қайырымды қала идеясындағы үш қағиданы көрсет.",
+      "«Құтты білік» еңбегінің негізгі құндылықтарын анықта.",
+      "Орхон жазбаларындағы ел бірлігі идеясын түсіндір.",
       "Махмұд Қашқаридың еңбегінің тарихи маңызын сипатта.",
-      "Қожа Ахмет Ясауи мұрасындағы адамгершілік идеяларын анықта."
+      "Қожа Ахмет Ясауи мұрасындағы адамгершілік идеясын анықта."
     ],
     "7.1.2": [
-      "Керей мен Жәнібек хандардың Қазақ хандығының құрылуындағы рөлін анықта.",
-      "Қасым ханның қасқа жолы туралы үш маңызды мәлімет жаз.",
-      "Есім ханның ескі жолының тарихи маңызын түсіндір.",
-      "Тәуке ханның Жеті жарғысымен байланысты мәселелерді анықта.",
-      "Хан мен бидің қоғамдық қызметін салыстыр.",
+      "Керей мен Жәнібектің Қазақ хандығын құрудағы рөлін анықта.",
+      "Қасым ханның қасқа жолы туралы үш мәлімет жаз.",
+      "Есім ханның ескі жолының маңызын түсіндір.",
+      "Тәуке ханның Жеті жарғысына байланысты мәселелерді анықта.",
+      "Хан мен бидің қоғамдық қызметтерін салыстыр.",
       "Жыраулардың ел бірлігі туралы көзқарастарын сипатта."
     ],
     "7.1.3": [
-      "Зар заман ағымының пайда болуына әсер еткен үш себепті анықта.",
+      "Зар заман ағымының пайда болуының үш себебін анықта.",
       "Дулат Бабатайұлы шығармаларындағы қоғамдық сынды түсіндір.",
       "Шортанбай Қанайұлы көтерген екі құндылықты анықта.",
       "Мұрат Мөңкеұлы шығармаларындағы жер мәселесін сипатта.",
       "XIX ғасырдағы өзгерістер мен Зар заман поэзиясының байланысын көрсет.",
-      "Дулат, Шортанбай және Мұрат шығармаларындағы ортақ мәселені анықта."
+      "Зар заман ақындарының шығармаларындағы ортақ мәселені анықта."
     ],
     "7.1.4": [
       "Шоқан Уәлихановтың ғылыми қызметіндегі үш бағытты көрсет.",
       "Ыбырай Алтынсариннің білім саласындағы еңбектерін анықта.",
-      "Абай Құнанбайұлының қара сөздеріндегі адамгершілік идеяларын сипатта.",
-      "Шоқан мен Ыбырайдың қоғамдық қызметін салыстыр.",
-      "Абайдың білім және еңбек туралы көзқарасын түсіндір.",
+      "Абайдың қара сөздеріндегі адамгершілік идеясын сипатта.",
+      "Шоқан мен Ыбырайдың қоғамдық қызметтерін салыстыр.",
+      "Абайдың білім мен еңбек туралы көзқарасын түсіндір.",
       "Үш ағартушының қазақ қоғамына қосқан үлесін салыстыр."
     ],
     "7.2.1": [
       "Алаш ұлттық идеясының негізгі бес бағытын көрсет.",
       "Алаш бағдарламасындағы жер мәселесінің маңызын анықта.",
       "Алаш қозғалысының білім мен тілге қатысты мақсаттарын түсіндір.",
-      "Автономия мен тәуелсіздік ұғымдарының айырмасын көрсет.",
-      "1913 жылдан шыққан «Қазақ» газетінің қоғамдық рөлін сипатта.",
-      "Әлихан Бөкейхан, Ахмет Байтұрсынұлы және Міржақып Дулатұлының қызметін салыстыр."
+      "Автономия мен тәуелсіздіктің айырмасын көрсет.",
+      "«Қазақ» газетінің қоғамдық рөлін сипатта.",
+      "Әлихан, Ахмет және Міржақыптың қызметін салыстыр."
     ],
     "7.2.2": [
-      "1905 жылғы Қарқаралы петициясының тарихи маңызын анықта.",
-      "1917 жылғы Бірінші жалпықазақ съезінің негізгі мәселелерін көрсет.",
-      "Екінші жалпықазақ съезі мен Алашорданың құрылуын байланыстырып түсіндір.",
+      "Қарқаралы петициясының тарихи маңызын анықта.",
+      "Бірінші жалпықазақ съезінің негізгі мәселелерін көрсет.",
+      "Екінші жалпықазақ съезі мен Алашорданың құрылуын түсіндір.",
       "Алаш партиясы мен Алашорда үкіметінің айырмасын анықта.",
       "Әлихан Бөкейхан мен Сәкен Сейфуллиннің саяси бағыттарын салыстыр.",
       "Тұрар Рысқұловтың қоғамдық-саяси қызметін сипатта."
@@ -63,130 +65,157 @@
   };
 
   const methods = [
-    "Дәптерге қысқаша жауап жаз. Нақты үш тарихи мәлімет келтір.",
-    "Кесте жаса: тарихи дерек, түсіндірме, маңызы.",
-    "Схема құрастыр: негізгі ой, екі дәлел және қорытынды.",
-    "Себеп пен салдарды анықта. Жауабыңды төрт тармақпен жаз."
+    "Нақты үш тарихи мәлімет келтіріп, қысқаша жауап жаз.",
+    "Кесте құр: тарихи дерек, түсіндірме, маңызы.",
+    "Схема жаса: негізгі ой, екі дәлел, қорытынды.",
+    "Себеп-салдарды анықтап, төрт тармақпен жаз."
   ];
 
   const lesson = location.pathname
     .split("/").filter(Boolean).pop();
 
-  const baseTasks = subjects[lesson];
-  if (!baseTasks) return;
+  if (!subjects[lesson]) return;
 
-  const attendanceKey = "darkhan-attendance-" + lesson;
+  const attendanceKey =
+    "darkhan-attendance-" + lesson;
 
-  // 6 тақырыптық тапсырма x 4 орындау тәсілі = 24 нұсқа.
-  const tasks = Array.from({ length: 24 }, (_, i) => ({
-    number: i + 1,
-    title: baseTasks[i % baseTasks.length],
-    instruction: methods[Math.floor(i / baseTasks.length)]
-  }));
+  const tasks = Array.from(
+    { length: 24 },
+    (_, i) => ({
+      text: subjects[lesson][i % 6],
+      method: methods[Math.floor(i / 6)]
+    })
+  );
 
-  let studentIndex = 0;
-let randomOrder = [];
-let attendanceSnapshot = "";
-
-function shuffleStudents(list) {
-  const result = [...list];
-
-  for (let i = result.length - 1; i > 0; i--) {
-    const j = Math.floor(Math.random() * (i + 1));
-
-    [result[i], result[j]] = [result[j], result[i]];
-  }
-
-  return result;
-}
-
-function getRandomOrder() {
-  const present = presentStudents();
-  const signature = JSON.stringify(present);
-
-  if (signature !== attendanceSnapshot) {
-    randomOrder = shuffleStudents(present);
-    attendanceSnapshot = signature;
-    studentIndex = 0;
-  }
-
-  return randomOrder;
-}
+  let order = [];
+  let taskOrder = [];
+  let current = 0;
+  let attendanceSignature = "";
   let wasActive = false;
+  let scheduled = false;
+
+  const $ = id => document.getElementById(id);
+
+  function shuffle(items) {
+    const arr = [...items];
+
+    for (let i = arr.length - 1; i > 0; i--) {
+      const j = Math.floor(Math.random() * (i + 1));
+
+      [arr[i], arr[j]] = [arr[j], arr[i]];
+    }
+
+    return arr;
+  }
 
   function presentStudents() {
     let absent = [];
 
     try {
-      const value = JSON.parse(
+      const saved = JSON.parse(
         localStorage.getItem(attendanceKey) || "[]"
       );
 
-      if (Array.isArray(value)) absent = value;
+      if (Array.isArray(saved)) {
+        absent = saved;
+      }
     } catch (error) {
       console.warn("Қатысу тізімі оқылмады", error);
     }
 
-    return students.filter(name => !absent.includes(name));
+    return students.filter(
+      name => !absent.includes(name)
+    );
   }
 
   function isIndividualPage() {
-    const count = document.getElementById("pageCount")
-      ?.textContent || "";
-
-    const title = document.getElementById("stageTitle")
-      ?.textContent || "";
+    const count = $("pageCount")?.textContent || "";
+    const title = $("stageTitle")?.textContent || "";
 
     return /^6\s*\//.test(count) ||
       /жеке тапсырма/i.test(title);
   }
 
-  function node(tag, className, text) {
-    const el = document.createElement(tag);
-    if (className) el.className = className;
-    if (text !== undefined) el.textContent = text;
-    return el;
+  function startNewRound(previousStudent = "") {
+    const present = presentStudents();
+
+    order = shuffle(present);
+
+    // Avoid selecting the last student again immediately.
+    if (
+      order.length > 1 &&
+      order[0] === previousStudent
+    ) {
+      [order[0], order[1]] = [order[1], order[0]];
+    }
+
+    taskOrder = shuffle(
+      Array.from({ length: 24 }, (_, i) => i)
+    );
+
+    current = 0;
+    attendanceSignature = JSON.stringify(present);
+  }
+
+  function create(tag, className, text) {
+    const element = document.createElement(tag);
+
+    if (className) {
+      element.className = className;
+    }
+
+    if (text !== undefined) {
+      element.textContent = text;
+    }
+
+    return element;
   }
 
   function init() {
-    const content = document.getElementById("content");
+    const content = $("content");
 
     const sidebar =
-      document.getElementById("controlPanel") ||
+      $("controlPanel") ||
       document.querySelector(".sidebar") ||
       document.querySelector("aside");
 
-    if (!content || !sidebar) return;
+    if (!content || !sidebar) {
+      console.warn("DARKHAN V4: бет элементтері табылмады");
+      return;
+    }
 
-    // Ескі жеке тапсырма басқару блоктарын алып тастау.
+    // Clear the previous picker controls.
     [
       "dhIndividualControls",
       "dhSoloControls",
-      "dhOneTaskControls"
-    ].forEach(id => {
-      document.getElementById(id)?.remove();
-    });
+      "dhOneTaskControls",
+      "dhV4Controls"
+    ].forEach(id => $(id)?.remove());
 
-    const controls = node(
+    const controls = create(
       "section",
-      "side-section dh-one-task-controls"
+      "side-section dh-v4-controls"
     );
 
-    controls.id = "dhOneTaskControls";
+    controls.id = "dhV4Controls";
     controls.hidden = true;
 
-    const heading = node(
+    const heading = create(
       "h3",
       "",
-      "👤 ЖЕКЕ ТАПСЫРМА"
+      "🎲 РАНДОМ ТАҢДАУ"
     );
 
-    const status = node("p", "dh-one-task-status", "");
+    const status = create(
+      "p",
+      "dh-v4-status",
+      ""
+    );
 
-    const next = node(
+    const next = create(
       "button",
-      "dh-one-task-next",
-      "Келесі оқушы →"
+      "dh-v4-next",
+      "🎲 Келесі оқушы →"
     );
 
     next.type = "button";
@@ -194,153 +223,229 @@ function getRandomOrder() {
     controls.append(heading, status, next);
     sidebar.prepend(controls);
 
-    next.addEventListener("click", () => {
-      const present = getRandomOrder();
-      if (!present.length) return;
+    function removeOldControls() {
+      const attendance = $("darkhanAttendance");
 
-      studentIndex++;
+      attendance?.querySelectorAll("button")
+        .forEach(button => {
+          if (/3\s*командаға бөлу/i.test(
+            button.textContent
+          )) {
+            button.remove();
+          }
+        });
 
-      if (studentIndex >= present.length) {
-        randomOrder = shuffleStudents(presentStudents());
-        studentIndex = 0;
-      }
+      const oldPattern =
+        /^(?:тізімді қолдану|кездейсоқ студент таңдау|таңдауды қайта бастау|келесі оқушы\s*→|3\s*командаға бөлу)/i;
 
-      show();
-    });
+      sidebar.querySelectorAll("button")
+        .forEach(button => {
+          if (controls.contains(button)) return;
 
-    function cleanAttendanceButtons() {
-      const attendance =
-        document.getElementById("darkhanAttendance");
+          if (oldPattern.test(
+            button.textContent.trim()
+          )) {
+            button.classList.add("dh-v4-old");
+          }
+        });
 
-      if (!attendance) return;
+      sidebar.querySelectorAll(".side-section")
+        .forEach(section => {
+          if (
+            section === controls ||
+            section.contains(controls) ||
+            (attendance && section.contains(attendance))
+          ) return;
 
-      for (const button of attendance.querySelectorAll("button")) {
-        if (/3\s*командаға бөлу|оқушы таңдау/i.test(
-          button.textContent
-        )) {
-          button.remove();
-        }
-      }
+          const buttons = [
+            ...section.querySelectorAll("button")
+          ];
+
+          if (
+            buttons.length &&
+            buttons.every(button =>
+              button.classList.contains("dh-v4-old")
+            )
+          ) {
+            section.classList.add("dh-v4-old");
+          }
+        });
     }
 
-    function show() {
+    function render() {
       if (!isIndividualPage()) return;
 
-      const card = content.querySelector(".card");
-      if (!card) return;
+      const present = presentStudents();
+      const signature = JSON.stringify(present);
 
-      const present = getRandomOrder();
-
-      let panel = document.getElementById("dhOneTaskPanel");
-
-      if (!panel || !card.contains(panel)) {
-        panel = node("section", "dh-one-task-panel");
-        panel.id = "dhOneTaskPanel";
-
-        panel.append(
-          node("span", "dh-one-task-label",
-            "СҰРАҚҚА ЖАУАП БЕРЕТІН ОҚУШЫ"),
-          node("strong", "dh-one-task-name", ""),
-          node("span", "dh-one-task-progress", ""),
-          node("div", "dh-one-task-number", ""),
-          node("h3", "dh-one-task-question", ""),
-          node("p", "dh-one-task-instruction", "")
-        );
-
-        card.prepend(panel);
+      if (signature !== attendanceSignature) {
+        startNewRound();
       }
 
-      const name = panel.querySelector(".dh-one-task-name");
-      const progress = panel.querySelector(".dh-one-task-progress");
-      const number = panel.querySelector(".dh-one-task-number");
-      const question = panel.querySelector(".dh-one-task-question");
-      const instruction = panel.querySelector(".dh-one-task-instruction");
+      let panel = $("dhV4Panel");
 
-      if (!present.length) {
-        name.textContent = "Қатысқан оқушы жоқ";
-        progress.textContent = "0 / 0";
-        number.textContent = "";
-        question.textContent = "Қатысу тізімін тексер.";
-        instruction.textContent = "";
+      if (!panel || panel.parentElement !== content) {
+        panel?.remove();
+
+        panel = create(
+          "section",
+          "dh-v4-panel"
+        );
+
+        panel.id = "dhV4Panel";
+
+        panel.append(
+          create(
+            "span",
+            "dh-v4-label",
+            "🎲 КЕЗДЕЙСОҚ ТАҢДАЛҒАН ОҚУШЫ"
+          ),
+          create("strong", "dh-v4-name", ""),
+          create("span", "dh-v4-count", ""),
+          create("span", "dh-v4-task-index", ""),
+          create("h3", "dh-v4-question", ""),
+          create("p", "dh-v4-method", "")
+        );
+
+        content.prepend(panel);
+      }
+
+      const nameEl = panel.querySelector(".dh-v4-name");
+      const countEl = panel.querySelector(".dh-v4-count");
+      const taskIndexEl = panel.querySelector(".dh-v4-task-index");
+      const questionEl = panel.querySelector(".dh-v4-question");
+      const methodEl = panel.querySelector(".dh-v4-method");
+
+      if (!order.length) {
+        nameEl.textContent = "Қатысқан оқушы жоқ";
+        countEl.textContent = "0 / 0";
+        taskIndexEl.textContent = "";
+        questionEl.textContent = "Қатысу тізімін тексер.";
+        methodEl.textContent = "";
+
         status.textContent = "0 / 0";
         next.disabled = true;
         return;
       }
 
-      studentIndex %= present.length;
+      const name = order[current];
+      const taskNumber = taskOrder[current];
+      const task = tasks[taskNumber];
 
-      const selectedName = present[studentIndex];
-      const task = tasks[studentIndex];
+      nameEl.textContent = name;
 
-      name.textContent = selectedName;
-      progress.textContent =
-        (studentIndex + 1) + " / " + present.length;
+      countEl.textContent =
+        `${current + 1} / ${order.length}`;
 
-      number.textContent =
-        task.number + "-ТАПСЫРМА";
+      taskIndexEl.textContent =
+        `№${taskNumber + 1} ТАПСЫРМА`;
 
-      question.textContent = task.title;
-      instruction.textContent = task.instruction;
+      questionEl.textContent = task.text;
+      methodEl.textContent = task.method;
 
       status.textContent =
-        selectedName + " · " +
-        (studentIndex + 1) + "/" + present.length;
+        `${name} · ${current + 1}/${order.length}`;
 
       next.disabled = false;
     }
 
+    next.addEventListener("click", () => {
+      const present = presentStudents();
+
+      if (!present.length) {
+        render();
+        return;
+      }
+
+      if (
+        JSON.stringify(present) !== attendanceSignature
+      ) {
+        startNewRound();
+      } else if (current + 1 < order.length) {
+        current++;
+      } else {
+        // All present students completed one task.
+        // Start another randomized round.
+        startNewRound(order[current]);
+      }
+
+      render();
+    });
+
     function refresh() {
-      cleanAttendanceButtons();
+      removeOldControls();
 
       const active = isIndividualPage();
 
       if (active && !wasActive) {
-        studentIndex = 0;
-        randomOrder = shuffleStudents(presentStudents());
-        attendanceSnapshot = JSON.stringify(presentStudents());
+        startNewRound();
       }
 
       wasActive = active;
       controls.hidden = !active;
 
       document.body.classList.toggle(
-        "dh-one-task-active", active
+        "dh-v4-active",
+        active
       );
 
-      if (active) show();
+      if (active) {
+        render();
+      } else {
+        $("dhV4Panel")?.remove();
+      }
     }
 
-    const pageCount = document.getElementById("pageCount");
+    function scheduleRefresh() {
+      if (scheduled) return;
+
+      scheduled = true;
+
+      queueMicrotask(() => {
+        scheduled = false;
+        refresh();
+      });
+    }
+
+    const pageCount = $("pageCount");
 
     if (pageCount) {
-      new MutationObserver(refresh).observe(pageCount, {
-        childList: true,
-        characterData: true,
-        subtree: true
-      });
+      new MutationObserver(scheduleRefresh).observe(
+        pageCount,
+        {
+          childList: true,
+          characterData: true,
+          subtree: true
+        }
+      );
     }
 
-    new MutationObserver(refresh).observe(content, {
-      childList: true
-    });
+    new MutationObserver(scheduleRefresh).observe(
+      content,
+      { childList: true }
+    );
 
-    const attendance =
-      document.getElementById("darkhanAttendance");
+    const attendance = $("darkhanAttendance");
 
     if (attendance) {
-      new MutationObserver(refresh).observe(attendance, {
-        childList: true,
-        subtree: true
-      });
+      new MutationObserver(scheduleRefresh).observe(
+        attendance,
+        {
+          childList: true,
+          subtree: true
+        }
+      );
     }
 
     refresh();
   }
 
   if (document.readyState === "loading") {
-    document.addEventListener("DOMContentLoaded", init, {
-      once: true
-    });
+    document.addEventListener(
+      "DOMContentLoaded",
+      init,
+      { once: true }
+    );
   } else {
     init();
   }
