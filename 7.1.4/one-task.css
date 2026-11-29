@@ -1,0 +1,138 @@
+/* DARKHAN ONE STUDENT ONE TASK V3 */
+
+/* Жеке тапсырмада ескі бет мазмұнын жасыр */
+body.dh-one-task-active #content .card > :not(#dhOneTaskPanel) {
+    display: none !important;
+}
+
+/* Ескі екі баннерді жасыр */
+body.dh-one-task-active #dhStudentBanner,
+body.dh-one-task-active #dhIndividualStudent,
+body.dh-one-task-active #dhSoloStudent {
+    display: none !important;
+}
+
+/* Тек жаңа басқару батырмасы */
+.dh-one-task-controls {
+    padding: 19px !important;
+    border: 2px solid #9fdcff !important;
+    background: #285577 !important;
+    border-radius: 18px !important;
+    margin-bottom: 18px !important;
+}
+
+.dh-one-task-controls[hidden] {
+    display: none !important;
+}
+
+.dh-one-task-controls h3 {
+    font-size: 21px !important;
+    font-weight: 900 !important;
+    color: #ffe09a !important;
+}
+
+.dh-one-task-status {
+    color: #ffffff !important;
+    font-weight: 900 !important;
+    font-size: 19px !important;
+}
+
+.dh-one-task-next {
+    width: 100% !important;
+    background: #187356 !important;
+    color: #ffffff !important;
+    border: 2px solid #a6ffda !important;
+    border-radius: 12px !important;
+    padding: 17px !important;
+    font-size: 20px !important;
+    font-weight: 900 !important;
+    cursor: pointer;
+}
+
+.dh-one-task-next:disabled {
+    opacity: .5;
+}
+
+/* Оң жақтағы жалғыз тапсырма */
+#content .dh-one-task-panel {
+    display: block !important;
+    width: 100% !important;
+    min-height: 420px;
+
+    padding: 28px !important;
+    margin: 0 !important;
+
+    background: #284d6f !important;
+    border: 3px solid #a5deff !important;
+    border-radius: 22px !important;
+    box-shadow: 0 10px 30px #0005 !important;
+
+    opacity: 1 !important;
+}
+
+#content .dh-one-task-label {
+    display: block !important;
+    text-align: center;
+    color: #ffe3a2 !important;
+    font-size: 20px !important;
+    font-weight: 900 !important;
+}
+
+#content .dh-one-task-name {
+    display: block !important;
+    text-align: center;
+
+    color: #ffffff !important;
+    font-size: clamp(44px, 5vw, 70px) !important;
+    font-weight: 900 !important;
+    margin: 10px 0 !important;
+}
+
+#content .dh-one-task-progress {
+    display: block !important;
+    text-align: center;
+    color: #d5efff !important;
+    font-size: 19px !important;
+    font-weight: 900 !important;
+}
+
+#content .dh-one-task-number {
+    margin: 28px 0 10px !important;
+    color: #ffdc93 !important;
+    font-size: 23px !important;
+    font-weight: 900 !important;
+}
+
+#content .dh-one-task-question {
+    color: #ffffff !important;
+    font-size: clamp(25px, 2.5vw, 39px) !important;
+    font-weight: 900 !important;
+    line-height: 1.55 !important;
+
+    padding: 23px !important;
+    border: 2px solid #aadfff !important;
+    border-radius: 17px !important;
+    background: #37698e !important;
+}
+
+#content .dh-one-task-instruction {
+    color: #ffffff !important;
+    font-size: clamp(20px, 1.8vw, 26px) !important;
+    font-weight: 800 !important;
+
+    border: 2px solid #9ff2c9 !important;
+    border-radius: 15px !important;
+    background: #215744 !important;
+    padding: 20px !important;
+    line-height: 1.7 !important;
+}
+
+@media (max-width: 700px) {
+    #content .dh-one-task-panel {
+        padding: 15px !important;
+    }
+
+    #content .dh-one-task-name {
+        font-size: 39px !important;
+    }
+}
