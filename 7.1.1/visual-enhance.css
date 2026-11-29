@@ -1,0 +1,328 @@
+/* DARKHAN BRIGHT FRAMES V2 */
+
+:root {
+  --dh-blue: #86cfff;
+  --dh-gold: #ffd88b;
+  --dh-green: #8af5c5;
+  --dh-white: #f5faff;
+}
+
+body {
+  color: var(--dh-white);
+  font-family: "Segoe UI", Arial, sans-serif;
+  text-rendering: optimizeLegibility;
+}
+
+.main {
+  min-width: 0;
+}
+
+/* Үлкен тақырып */
+.hero {
+  background: linear-gradient(
+    135deg,
+    #234d72,
+    #142b49 65%,
+    #223c58
+  ) !important;
+
+  border: 1px solid #77b4e2 !important;
+  border-radius: 22px !important;
+  box-shadow: 0 9px 30px #0003;
+}
+
+.hero h1,
+.hero h2 {
+  color: #ffffff !important;
+  text-shadow: 0 2px 12px #0005;
+}
+
+.hero p,
+.hero .eyebrow {
+  color: #e6f3ff !important;
+}
+
+/* Сабақтың негізгі карточкасы */
+#content .card {
+  background: linear-gradient(
+    155deg,
+    #1a3551,
+    #13283f
+  ) !important;
+
+  border: 1px solid #6b9fc6 !important;
+  border-radius: 22px !important;
+
+  box-shadow:
+    0 10px 35px #0003,
+    inset 0 1px 0 #ffffff15;
+}
+
+#content .card > h2 {
+  color: #ffffff !important;
+  font-weight: 800;
+  line-height: 1.4;
+}
+
+/* Бөлімдердің атаулары */
+#content .card h3 {
+  color: var(--dh-gold) !important;
+  font-weight: 800;
+  line-height: 1.45;
+}
+
+#content .card h4 {
+  color: var(--dh-blue) !important;
+}
+
+/* Қарапайым түсіндірме мәтіндерінің рамкасы */
+#content .card > p,
+#content .card > ul,
+#content .card > ol {
+  color: #f2f8ff !important;
+
+  background: #284764 !important;
+  border: 1px solid #5e8fb7 !important;
+  border-left: 4px solid #89d3ff !important;
+
+  padding: 16px 19px !important;
+  border-radius: 13px !important;
+
+  line-height: 1.85 !important;
+  font-size: clamp(17px, 1.45vw, 21px) !important;
+  overflow-wrap: anywhere;
+}
+
+/* Анықтамалар мен ерекшеленген мәтіндер */
+#content .highlight,
+#content .notice {
+  background: #25445f !important;
+  border: 1px solid #80c1e7 !important;
+  border-left: 5px solid #ffd88b !important;
+  border-radius: 14px !important;
+
+  padding: 17px !important;
+  color: #f5faff !important;
+
+  box-shadow: 0 4px 15px #0002;
+}
+
+#content .highlight strong,
+#content .notice strong {
+  color: #ffe2a1 !important;
+}
+
+/* Конспект */
+#content .notebook {
+  background: #213f5d !important;
+  border: 1px solid #8bc4e8 !important;
+  border-radius: 18px !important;
+  padding: 20px !important;
+}
+
+#content .notebook-title {
+  color: #ffe3a5 !important;
+  font-weight: 800;
+}
+
+#content .notebook h3 {
+  color: #9fddff !important;
+}
+
+#content .notebook p {
+  background: #2d506e !important;
+  color: #f4faff !important;
+
+  padding: 16px !important;
+  border-radius: 12px !important;
+  border: 1px solid #648fb4 !important;
+
+  line-height: 1.85 !important;
+}
+
+/* Жеке және үй тапсырмалары */
+#content .writing-task {
+  background: linear-gradient(
+    135deg,
+    #21443e,
+    #1c3a41
+  ) !important;
+
+  border: 1px solid #70d6b4 !important;
+  border-left: 5px solid #a0ffd4 !important;
+  border-radius: 16px !important;
+
+  padding: 20px !important;
+  margin-bottom: 18px !important;
+
+  color: #f4fffb !important;
+  box-shadow: 0 5px 18px #0002;
+}
+
+#content .writing-task strong {
+  color: #b6ffe0 !important;
+  font-weight: 800;
+}
+
+#content .writing-task p {
+  color: #f3fff9 !important;
+  line-height: 1.8 !important;
+  font-size: clamp(16px, 1.3vw, 20px) !important;
+}
+
+/* Сұрақтар */
+#content .question,
+#content .statement {
+  background: #294564 !important;
+  border: 1px solid #78b8e8 !important;
+  border-left: 5px solid #9bdbff !important;
+  border-radius: 15px !important;
+
+  padding: 18px !important;
+  margin-bottom: 14px !important;
+  color: #f5faff !important;
+}
+
+#content .question strong,
+#content .statement strong {
+  color: #ffffff !important;
+}
+
+#content .question-label {
+  color: #ffd98c !important;
+  font-weight: 800;
+}
+
+/* Жауап көрсетілгенде */
+#content .answer,
+#content .solution {
+  background: #1f5143 !important;
+  border: 1px solid #76e0b8 !important;
+  border-radius: 12px !important;
+  padding: 15px !important;
+  color: #edfff7 !important;
+}
+
+/* Тарихи кестелер */
+#content .history-table {
+  width: 100%;
+  border-collapse: separate;
+  border-spacing: 0;
+}
+
+#content .history-table th {
+  background: #32618a !important;
+  color: #ffffff !important;
+}
+
+#content .history-table td {
+  background: #24445f !important;
+  color: #f3f9ff !important;
+}
+
+#content .history-table th,
+#content .history-table td {
+  padding: 13px !important;
+  border: 1px solid #608eaf !important;
+}
+
+/* Тарихи уақыт сызығы */
+#content .timeline-item {
+  background: #264b68 !important;
+  border: 1px solid #79b4da !important;
+  border-radius: 13px !important;
+  padding: 15px !important;
+  color: #f5faff !important;
+}
+
+/* Командалық ойын */
+#content .team,
+#content .game-box {
+  background: #1f3955 !important;
+  border: 1px solid #7cb6df !important;
+  border-radius: 17px !important;
+  padding: 18px !important;
+}
+
+#content .team h3,
+#content .game-box h3 {
+  color: #ffd88b !important;
+}
+
+/* Видео мен сурет рамкалары */
+#content .video-panel,
+#content .figure {
+  border: 1px solid #76b3de !important;
+  border-radius: 16px !important;
+  padding: 12px !important;
+  background: #1d3955 !important;
+}
+
+#content img {
+  max-width: 100%;
+  border-radius: 12px;
+}
+
+/* Сол жақ басқару панелі */
+.sidebar,
+#controlPanel,
+.left-stage-controls,
+.dh-attendance {
+  color: #f4faff;
+}
+
+.sidebar button,
+#controlPanel button {
+  border-radius: 10px;
+}
+
+.sidebar button:focus-visible,
+#controlPanel button:focus-visible,
+#content button:focus-visible {
+  outline: 3px solid #ffd88b;
+  outline-offset: 3px;
+}
+
+#content button {
+  font-weight: 700;
+}
+
+/* Мәтіндер оқуға ыңғайлы болсын */
+#content p,
+#content li,
+#content td {
+  line-height: 1.8;
+  overflow-wrap: anywhere;
+}
+
+#content strong {
+  font-weight: 800;
+}
+
+/* Телефон */
+@media (max-width: 700px) {
+  #content .card {
+    border-radius: 15px !important;
+  }
+
+  #content .card > p,
+  #content .card > ul,
+  #content .card > ol,
+  #content .writing-task,
+  #content .question,
+  #content .statement,
+  #content .notebook {
+    padding: 14px !important;
+  }
+}
+
+/* Басып шығару */
+@media print {
+  #content .card,
+  #content .writing-task,
+  #content .question,
+  #content .notebook {
+    box-shadow: none !important;
+    break-inside: avoid;
+  }
+}
