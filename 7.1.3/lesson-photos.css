@@ -1,0 +1,82 @@
+/* DARKHAN HISTORY PHOTO DESIGN */
+
+#content .dh-photo-section {
+    background: #254866 !important;
+    border: 2px solid #8fd3ff !important;
+    border-radius: 20px !important;
+    padding: 22px !important;
+    margin: 22px 0 30px !important;
+    box-shadow: 0 8px 24px #0003;
+}
+
+#content .dh-photo-heading {
+    color: #ffe29d !important;
+    font-size: clamp(21px, 2vw, 29px) !important;
+    font-weight: 900 !important;
+    margin: 0 0 20px !important;
+}
+
+#content .dh-photo-grid {
+    display: grid;
+    grid-template-columns: repeat(
+        auto-fit,
+        minmax(min(100%, 210px), 1fr)
+    );
+    gap: 18px;
+}
+
+#content .dh-photo-card {
+    margin: 0 !important;
+    padding: 11px !important;
+    background: #315a7c !important;
+    border: 2px solid #a9dfff !important;
+    border-radius: 17px !important;
+    box-shadow: 0 5px 18px #0003;
+    overflow: hidden;
+}
+
+#content .dh-photo-card img {
+    display: block;
+    width: 100%;
+    height: 230px;
+    object-fit: contain;
+    background: #152d46;
+    border: 1px solid #8cbdda;
+    border-radius: 11px;
+}
+
+#content .dh-photo-card figcaption {
+    display: grid;
+    gap: 8px;
+    padding: 12px 4px 5px;
+    text-align: center;
+}
+
+#content .dh-photo-card strong {
+    color: #ffffff !important;
+    font-size: 18px !important;
+    font-weight: 900 !important;
+}
+
+#content .dh-photo-card a {
+    color: #b5e7ff !important;
+    text-decoration: underline;
+    font-size: 13px !important;
+    font-weight: 700;
+}
+
+@media (max-width: 700px) {
+    #content .dh-photo-section {
+        padding: 14px !important;
+    }
+
+    #content .dh-photo-card img {
+        height: 200px;
+    }
+}
+
+@media print {
+    #content .dh-photo-card {
+        break-inside: avoid;
+    }
+}
