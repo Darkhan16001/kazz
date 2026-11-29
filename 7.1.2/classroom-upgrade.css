@@ -240,3 +240,68 @@
     padding: 12px;
   }
 }
+
+
+/* DARKHAN ALMATY CLOCK BIG FRAME START */
+
+.dh-city-clock {
+    margin-top: 18px !important;
+    padding: 18px 16px !important;
+    border: 3px solid #b9e6ff !important;
+    border-radius: 18px !important;
+    background: #3b6f97 !important;
+    background-image: none !important;
+    text-align: center !important;
+    box-shadow: 0 8px 24px #0004 !important;
+    opacity: 1 !important;
+}
+
+.dh-clock-label {
+    display: block !important;
+    color: #fff2b8 !important;
+    font-size: 17px !important;
+    font-weight: 900 !important;
+    letter-spacing: 0.7px !important;
+    margin-bottom: 8px !important;
+    text-transform: uppercase !important;
+}
+
+.dh-clock-value {
+    display: block !important;
+    color: #ffffff !important;
+    font-size: clamp(30px, 2.7vw, 44px) !important;
+    font-weight: 900 !important;
+    line-height: 1.2 !important;
+    font-variant-numeric: tabular-nums !important;
+}
+
+/* Егер уақыт бір жолмен шығып тұрса */
+.dh-city-clock,
+.dh-city-clock strong,
+.dh-city-clock span,
+.dh-city-clock div {
+    color: #ffffff !important;
+    font-weight: 900 !important;
+}
+
+.dh-city-clock:not(:has(.dh-clock-label)) {
+    font-size: clamp(26px, 2.3vw, 38px) !important;
+    line-height: 1.35 !important;
+}
+
+@media (max-width: 700px) {
+    .dh-city-clock {
+        padding: 14px 12px !important;
+    }
+
+    .dh-clock-label {
+        font-size: 15px !important;
+    }
+
+    .dh-clock-value,
+    .dh-city-clock:not(:has(.dh-clock-label)) {
+        font-size: 26px !important;
+    }
+}
+
+/* DARKHAN ALMATY CLOCK BIG FRAME END */
