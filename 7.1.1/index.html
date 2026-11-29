@@ -1,0 +1,1336 @@
+<!DOCTYPE html>
+<html lang="kk">
+<head>
+  <meta charset="UTF-8">
+
+  <meta
+    name="viewport"
+    content="width=device-width, initial-scale=1"
+  >
+
+  <meta
+    name="referrer"
+    content="strict-origin-when-cross-origin"
+  >
+
+  <title>Қазақстан тарихы · Интерактивті сабақ</title>
+
+  <link rel="stylesheet" href="style.css">
+
+  <script src="script.js" defer></script>
+</head>
+
+<body>
+
+  <header class="topbar">
+    <div class="brand">
+      <div class="logo">ҚТ</div>
+
+      <div>
+        <h1>ҚАЗАҚСТАН ТАРИХЫ</h1>
+        <p>1-курс · Интерактивті сабақ</p>
+      </div>
+    </div>
+
+    <div class="top-actions">
+      <span id="topicTag" class="topic-tag">
+        80 минут
+      </span>
+
+      <button
+        id="togglePanel"
+        aria-controls="controlPanel"
+        aria-expanded="true"
+      >
+        Мәзірді жасыру
+      </button>
+    </div>
+  </header>
+
+  <div class="layout">
+
+    <main class="main">
+
+      <section class="hero">
+
+        <div class="eyebrow">
+          VII БӨЛІМ · ҚОҒАМДЫҚ-САЯСИ ОЙДЫҢ ДАМУЫ
+        </div>
+
+        <h2 id="topicTitle">
+          Сабақ жүктелуде…
+        </h2>
+
+        <p id="topicSubtitle"></p>
+
+        <div class="progress-track">
+          <div id="progressBar"></div>
+        </div>
+
+        <div class="progress-info">
+          <span id="stageTitle">Кіріспе</span>
+          <span id="pageCount">1 / 8</span>
+        </div>
+
+      </section>
+
+      <section
+        id="content"
+        aria-live="polite"
+      ></section>
+
+      <div class="bottom-nav">
+        <button id="previousBottom">
+          ← Алдыңғы бет
+        </button>
+
+        <button id="nextBottom" class="primary">
+          Келесі бет →
+        </button>
+      </div>
+
+      <footer class="footer">
+        <span id="footerTopic">
+          Қазақстан тарихы
+        </span>
+
+        <span>
+          Алматы:
+          <time id="realClock">--:--:--</time>
+        </span>
+
+        <strong>BY DARKHAN</strong>
+      </footer>
+
+    </main>
+
+    <aside id="controlPanel" class="sidebar">
+
+      <h3>САБАҚТЫ БАСҚАРУ</h3>
+
+      <div class="side-section">
+
+        <div class="side-label">
+          Сабақ уақыты
+        </div>
+
+        <div id="timer" class="timer">
+          00:00
+        </div>
+
+        <div id="remaining" class="remaining">
+          Қалғаны: 80:00
+        </div>
+
+        <div class="button-row">
+          <button id="startTimer" class="green">
+            ▶ Бастау
+          </button>
+
+          <button id="pauseTimer">
+            Ⅱ Үзіліс
+          </button>
+
+          <button id="resetTimer" class="red">
+            ↺ Нөлдеу
+          </button>
+        </div>
+
+      </div>
+
+      <div class="side-section">
+
+        <div class="side-label">
+          Мәтін өлшемі
+        </div>
+
+        <div class="button-row">
+          <button
+            id="zoomOut"
+            aria-label="Мәтінді кішірейту"
+          >
+            −
+          </button>
+
+          <button id="zoomReset">
+            100%
+          </button>
+
+          <button
+            id="zoomIn"
+            aria-label="Мәтінді үлкейту"
+          >
+            +
+          </button>
+        </div>
+
+      </div>
+
+      <div class="side-section">
+
+        <div class="side-label">
+          Сабақ кезеңдері
+        </div>
+
+        <nav
+          id="stageNav"
+          aria-label="Сабақ кезеңдері"
+        ></nav>
+
+      </div>
+
+      <div class="side-section">
+
+        <div class="side-label">
+          Командалардың ұпайлары
+        </div>
+
+        <div id="scoreboard"></div>
+
+        <button id="resetScores" class="wide">
+          Ойынды қайта бастау
+        </button>
+
+      </div>
+
+      <div class="side-section navigation">
+
+        <button id="previous">
+          ← Алдыңғы бет
+        </button>
+
+        <button id="next" class="primary">
+          Келесі бет →
+        </button>
+
+      </div>
+
+    </aside>
+
+  </div>
+
+  <noscript>
+    Сабақты ашу үшін браузерде JavaScript қосулы болуы керек.
+  </noscript>
+
+  <script>
+  document.addEventListener("DOMContentLoaded", () => {
+    "use strict";
+
+    const $ = id => document.getElementById(id);
+    const L = window.LESSON;
+
+    if (!L) {
+      $("topicTitle").textContent =
+        "Сабақ деректері табылмады";
+
+      $("content").textContent =
+        "Осы тақырыптың script.js кодын index.html тұрған бумаға сақтаңыз.";
+
+      return;
+    }
+
+    const esc = value =>
+      String(value ?? "").replace(
+        /[&<>"']/g,
+        ch => ({
+          "&": "&amp;",
+          "<": "&lt;",
+          ">": "&gt;",
+          '"': "&quot;",
+          "'": "&#39;"
+        }[ch])
+      );
+
+    const stages = [
+      ["Кіріспе", 5],
+      ["Түсіндірме I", 10],
+      ["Түсіндірме II", 8],
+      ["Видео және талдау", 7],
+      ["Дәптерге конспект", 20],
+      ["Жеке тапсырмалар", 10],
+      ["3 командалық ойын", 15],
+      ["Қорытынды", 5]
+    ];
+
+    const teamNames = [
+      "Бірлік",
+      "Білім",
+      "Мұра"
+    ];
+
+    const TOTAL = 80 * 60 * 1000;
+    const KEY = "darkhan-history-v3-" + L.code;
+
+    function shuffle(items) {
+      const a = [...items];
+
+      for (let i = a.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [a[i], a[j]] = [a[j], a[i]];
+      }
+
+      return a;
+    }
+
+    let old = {};
+
+    try {
+      old = JSON.parse(localStorage.getItem(KEY)) || {};
+    } catch {}
+
+    const S = Object.assign({
+      page: 0,
+      elapsed: 0,
+      zoom: 100,
+      notes: "",
+      reflection: "",
+
+      students: Array.from(
+        { length: 24 },
+        (_, i) => "Студент " + (i + 1)
+      ),
+
+      used: [],
+      selected: null,
+      taskNumber: 0,
+      teams: [],
+      bonus: [0, 0, 0],
+
+      question: 0,
+
+      answers: L.quiz.map(() => null),
+
+      options: L.quiz.map(q =>
+        shuffle(q.options.map((_, i) => i))
+      )
+    }, old);
+
+    S.page = Math.max(
+      0,
+      Math.min(7, Number(S.page) || 0)
+    );
+
+    S.zoom = Math.max(
+      25,
+      Math.min(300, Number(S.zoom) || 100)
+    );
+
+    S.elapsed = Math.max(
+      0,
+      Math.min(TOTAL, Number(S.elapsed) || 0)
+    );
+
+    let startedAt = null;
+    let clock = null;
+
+    function elapsed() {
+      return Math.min(
+        TOTAL,
+        S.elapsed + (
+          startedAt === null
+            ? 0
+            : Date.now() - startedAt
+        )
+      );
+    }
+
+    function save() {
+      try {
+        localStorage.setItem(
+          KEY,
+          JSON.stringify({
+            ...S,
+            elapsed: elapsed()
+          })
+        );
+
+        return true;
+      } catch {
+        return false;
+      }
+    }
+
+    function format(ms) {
+      const n = Math.floor(ms / 1000);
+
+      return (
+        String(Math.floor(n / 60)).padStart(2, "0") +
+        ":" +
+        String(n % 60).padStart(2, "0")
+      );
+    }
+
+    function timerView() {
+      const value = elapsed();
+
+      $("timer").textContent = format(value);
+
+      $("remaining").textContent =
+        value === TOTAL
+          ? "80 минут аяқталды"
+          : "Қалғаны: " + format(TOTAL - value);
+
+      $("startTimer").disabled = startedAt !== null;
+      $("pauseTimer").disabled = startedAt === null;
+
+      if (value === TOTAL && startedAt !== null) {
+        pause();
+      }
+    }
+
+    function pause() {
+      S.elapsed = elapsed();
+      startedAt = null;
+
+      clearInterval(clock);
+      clock = null;
+
+      save();
+      timerView();
+    }
+
+    $("startTimer").onclick = () => {
+      if (startedAt !== null) return;
+
+      if (S.elapsed >= TOTAL) {
+        S.elapsed = 0;
+      }
+
+      startedAt = Date.now();
+      clock = setInterval(timerView, 500);
+
+      timerView();
+    };
+
+    $("pauseTimer").onclick = pause;
+
+    $("resetTimer").onclick = () => {
+      pause();
+      S.elapsed = 0;
+      save();
+      timerView();
+    };
+
+    const clockFormat = new Intl.DateTimeFormat(
+      "kk-KZ",
+      {
+        timeZone: "Asia/Almaty",
+        hour: "2-digit",
+        minute: "2-digit",
+        second: "2-digit",
+        hour12: false
+      }
+    );
+
+    const realTime = () => {
+      $("realClock").textContent =
+        clockFormat.format(new Date());
+    };
+
+    realTime();
+    setInterval(realTime, 1000);
+
+    window.addEventListener("pagehide", save);
+
+    document.addEventListener(
+      "visibilitychange",
+      () => {
+        if (document.hidden) save();
+      }
+    );
+
+    function zoom(value) {
+      S.zoom = Math.max(
+        25,
+        Math.min(300, value)
+      );
+
+      $("content").style.setProperty(
+        "--text-scale",
+        S.zoom / 100
+      );
+
+      $("zoomReset").textContent = S.zoom + "%";
+
+      save();
+    }
+
+    $("zoomOut").onclick = () => zoom(S.zoom - 25);
+    $("zoomIn").onclick = () => zoom(S.zoom + 25);
+    $("zoomReset").onclick = () => zoom(100);
+
+    $("togglePanel").onclick = () => {
+      const hidden =
+        document.body.classList.toggle("panel-hidden");
+
+      $("togglePanel").textContent =
+        hidden
+          ? "Мәзірді көрсету"
+          : "Мәзірді жасыру";
+
+      $("togglePanel").setAttribute(
+        "aria-expanded",
+        String(!hidden)
+      );
+    };
+
+    const list = (items, tag = "ul") => `
+      <${tag}>
+        ${items.map(x => `
+          <li>${esc(x)}</li>
+        `).join("")}
+      </${tag}>
+    `;
+
+    const box = text => `
+      <div class="highlight">
+        ${esc(text)}
+      </div>
+    `;
+
+    function picture(i) {
+      const p = L.images[i];
+
+      if (!p) return "";
+
+      return `
+        <figure class="figure">
+
+          <img
+            src="${esc(p.src)}"
+            alt="${esc(p.caption)}"
+            loading="lazy"
+            referrerpolicy="no-referrer"
+          >
+
+          <p class="image-fallback" hidden>
+            Сурет жүктелмеді.
+            Төмендегі дереккөзді ашуға болады.
+          </p>
+
+          <figcaption>
+            ${esc(p.caption)} ·
+
+            <a
+              href="${esc(p.source)}"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              Дереккөз
+            </a>
+          </figcaption>
+
+        </figure>
+      `;
+    }
+
+    const sources = () => `
+      <details>
+        <summary>Сабақтың дереккөздері</summary>
+
+        <ul>
+          ${L.sources.map(s => `
+            <li>
+              <a
+                href="${esc(s.url)}"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                ${esc(s.title)}
+              </a>
+            </li>
+          `).join("")}
+        </ul>
+      </details>
+    `;
+
+    function scores() {
+      return teamNames.map((_, team) =>
+        S.bonus[team] +
+        L.quiz.reduce((sum, q, i) =>
+          sum + (
+            i % 3 === team &&
+            S.answers[i] === q.answer
+              ? 10
+              : 0
+          ),
+          0
+        )
+      );
+    }
+
+    function scoreboard() {
+      $("scoreboard").innerHTML =
+        scores().map((n, i) => `
+          <div class="score-row">
+
+            <span>
+              ${i + 1}. ${teamNames[i]}
+            </span>
+
+            <strong>${n}</strong>
+
+            <button
+              data-bonus="${i}"
+              aria-label="${teamNames[i]} командасына 5 ұпай қосу"
+            >
+              +5
+            </button>
+
+          </div>
+        `).join("");
+    }
+
+    function makeTeams() {
+      S.teams = [[], [], []];
+
+      shuffle(
+        S.students.map((_, i) => i)
+      ).forEach((id, i) => {
+        S.teams[i % 3].push(id);
+      });
+    }
+
+    function resetGame() {
+      S.question = 0;
+      S.answers = L.quiz.map(() => null);
+
+      S.options = L.quiz.map(q =>
+        shuffle(q.options.map((_, i) => i))
+      );
+
+      S.bonus = [0, 0, 0];
+    }
+
+    function game() {
+      if (!S.teams.length) {
+        makeTeams();
+      }
+
+      const teams = `
+        <div class="teams">
+          ${S.teams.map((members, i) => `
+            <details>
+
+              <summary>
+                ${i + 1}. ${teamNames[i]}
+                · ${members.length} студент
+              </summary>
+
+              ${list(
+                members.map(id => S.students[id])
+              )}
+
+            </details>
+          `).join("")}
+        </div>
+      `;
+
+      if (S.question >= L.quiz.length) {
+        const points = scores();
+        const maximum = Math.max(...points);
+
+        const winners = teamNames
+          .filter((_, i) => points[i] === maximum)
+          .join(", ");
+
+        return `
+          ${teams}
+
+          ${box(
+            "Ойын аяқталды! Ең көп ұпай: " +
+            maximum +
+            ". Жеңімпаз: " +
+            winners +
+            "."
+          )}
+
+          <button data-action="newGame">
+            Жаңа ойын және жаңа командалар
+          </button>
+        `;
+      }
+
+      const i = S.question;
+      const q = L.quiz[i];
+      const answer = S.answers[i];
+      const done = answer !== null;
+
+      return `
+        ${teams}
+
+        <p class="notice">
+          Дұрыс жауап — 10 ұпай.
+          Жауаптан кейін «Келесі сұрақ» басылғанда
+          кезек келесі командаға өтеді.
+          Әр командаға 4 сұрақтан беріледі.
+        </p>
+
+        <div class="game-box">
+
+          <div class="stage-time">
+            ${i + 1} / ${L.quiz.length}
+            · ${teamNames[i % 3]} командасы
+          </div>
+
+          <h3>${esc(q.q)}</h3>
+
+          <div class="answers">
+            ${S.options[i].map((option, n) => `
+              <button
+                data-answer="${option}"
+                ${done ? "disabled" : ""}
+                class="
+                  answer-option
+                  ${done && option === q.answer
+                    ? "correct" : ""}
+                  ${done &&
+                    option === answer &&
+                    answer !== q.answer
+                    ? "wrong" : ""}
+                "
+              >
+                <b>${"ABCD"[n]}</b>
+                ${esc(q.options[option])}
+              </button>
+            `).join("")}
+          </div>
+
+          ${done ? `
+            <div class="notice">
+              ${
+                answer === q.answer
+                  ? "Дұрыс! +10 ұпай."
+                  : "Бұл жауап дұрыс емес. Дұрыс нұсқа: " +
+                    esc(q.options[q.answer]) + "."
+              }
+
+              <p>${esc(q.why)}</p>
+            </div>
+          ` : ""}
+
+          <button
+            data-action="nextQuestion"
+            class="primary"
+            ${done ? "" : "disabled"}
+          >
+            ${
+              i === L.quiz.length - 1
+                ? "Нәтижені көрсету"
+                : "Келесі сұрақ →"
+            }
+          </button>
+
+        </div>
+      `;
+    }
+
+    function individual() {
+      const selected = S.selected;
+
+      const task =
+        selected === null
+          ? null
+          : L.tasks[selected.task];
+
+      return `
+        <details>
+
+          <summary>
+            Студенттердің тізімі
+            · ${S.students.length} адам
+          </summary>
+
+          <label for="roster">
+            Әр есімді жеке жолға жазыңыз.
+            Әдепкі тізімде 24 студент бар.
+          </label>
+
+          <textarea
+            id="roster"
+            rows="8"
+          >${esc(S.students.join("\n"))}</textarea>
+
+          <button data-action="saveRoster">
+            Тізімді қолдану
+          </button>
+
+          <p id="rosterStatus" role="status"></p>
+
+        </details>
+
+        <div class="button-row">
+
+          <button
+            data-action="pick"
+            class="primary"
+            ${
+              S.used.length === S.students.length
+                ? "disabled" : ""
+            }
+          >
+            Кездейсоқ студент таңдау
+          </button>
+
+          <button data-action="resetStudents">
+            Таңдауды қайта бастау
+          </button>
+
+        </div>
+
+        <p>
+          Таңдалғаны:
+          ${S.used.length} / ${S.students.length}.
+          Бір айналымда студент қайталанбайды.
+        </p>
+
+        ${task ? `
+          <div class="task-box">
+
+            <span class="stage-time">
+              ${esc(S.students[selected.student])}
+            </span>
+
+            <h3>
+              Тапсырма ${selected.task + 1}
+            </h3>
+
+            <p>${esc(task.q)}</p>
+
+            <details>
+              <summary>Жауап үлгісі</summary>
+              <p>${esc(task.a)}</p>
+            </details>
+
+          </div>
+        ` : box(
+          "Студентті таңдаңыз. Ол берілген сұраққа дәлелмен жауап береді."
+        )}
+
+        <details>
+
+          <summary>
+            Барлық 6 тапсырма
+          </summary>
+
+          ${L.tasks.map((t, i) => `
+            <section class="mini-card">
+
+              <h3>
+                ${i + 1}. ${esc(t.q)}
+              </h3>
+
+              <details>
+                <summary>Жауап үлгісі</summary>
+                <p>${esc(t.a)}</p>
+              </details>
+
+            </section>
+          `).join("")}
+
+        </details>
+      `;
+    }
+
+    function videos() {
+      return `
+        <p class="notice">
+          Әр бейнеден шамамен 2 минуттық үзінді көріңдер.
+          Қалған 3 минутта негізгі ойды және
+          бір тарихи дәлелді талқылаңдар.
+        </p>
+
+        ${L.videos.map((v, i) => `
+          <section class="mini-card">
+
+            <h3>
+              ${i + 1}. ${esc(v.title)}
+            </h3>
+
+            <div class="video">
+              <iframe
+                src="https://www.youtube-nocookie.com/embed/${encodeURIComponent(v.id)}?rel=0&playsinline=1&start=${Number(v.start) || 0}"
+                title="${esc(v.title)}"
+                loading="lazy"
+                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                referrerpolicy="strict-origin-when-cross-origin"
+                allowfullscreen
+              ></iframe>
+            </div>
+
+            <a
+              href="https://www.youtube.com/watch?v=${encodeURIComponent(v.id)}&t=${Number(v.start) || 0}s"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              YouTube-та ашу
+            </a>
+
+          </section>
+        `).join("")}
+
+        <details>
+          <summary>
+            Видео ашылмаса: қысқаша қайталау
+          </summary>
+
+          ${list(L.notes, "ol")}
+        </details>
+
+        ${box(L.question)}
+
+        <p>
+          Жауапта бір тұлғаны, бір ұғымды
+          және олардың қоғамға ықпалын атаңдар.
+        </p>
+      `;
+    }
+
+    function body() {
+      switch (S.page) {
+
+        case 0:
+          return `
+            ${box(L.question)}
+
+            <h3>Сабақтың мақсаттары</h3>
+            ${list(L.goals)}
+
+            ${picture(0)}
+
+            <h3>Негізгі ұғымдар</h3>
+
+            <div class="concepts">
+              ${L.terms.map(([t, d]) => `
+                <div class="mini-card">
+                  <h3>${esc(t)}</h3>
+                  <p>${esc(d)}</p>
+                </div>
+              `).join("")}
+            </div>
+
+            <h3>Ой қозғау</h3>
+
+            <p>
+              Қоғамға пайдалы саяси пікір
+              қандай болуы керек?
+              Өз ойыңды бір мысалмен түсіндір.
+            </p>
+          `;
+
+        case 1:
+        case 2: {
+          const start = S.page === 1 ? 0 : 3;
+
+          const text = L.theory
+            .slice(start, start + 3)
+            .map((t, i) => `
+              <section class="theory-section">
+
+                <h3>
+                  ${start + i + 1}. ${esc(t.title)}
+                </h3>
+
+                <p>${esc(t.text)}</p>
+
+              </section>
+            `).join("");
+
+          const extra = S.page === 1
+            ? picture(1)
+            : `
+              <h3>Тарихи уақыт сызығы</h3>
+
+              <div class="timeline">
+                ${L.timeline.map(([d, t]) => `
+                  <div class="mini-card">
+                    <strong>${esc(d)}</strong>
+                    <p>${esc(t)}</p>
+                  </div>
+                `).join("")}
+              </div>
+
+              ${box("Талқылау: " + L.question)}
+            `;
+
+          return text + extra + sources();
+        }
+
+        case 3:
+          return videos();
+
+        case 4:
+          return `
+            <p class="notice">
+              12 минут — конспект жазу;
+              5 минут — бір тарихи мысал қосу;
+              3 минут — жұппен түсіндіру.
+            </p>
+
+            ${list(L.notes, "ol")}
+
+            <label for="notes">
+              Қосымша жазбаң
+            </label>
+
+            <textarea
+              id="notes"
+              rows="7"
+              placeholder="Тұлға, ұғым, тарихи дәлел және өз қорытындың…"
+            >${esc(S.notes)}</textarea>
+
+            <p
+              id="saveStatus"
+              class="muted"
+              role="status"
+            ></p>
+
+            <div class="button-row">
+              <button data-action="copy">
+                Конспектіні көшіру
+              </button>
+
+              <button data-action="print">
+                Басып шығару
+              </button>
+            </div>
+
+            <p id="copyStatus" role="status"></p>
+          `;
+
+        case 5:
+          return individual();
+
+        case 6:
+          return game();
+
+        case 7:
+          return `
+            ${box(
+              "Қорытынды сұрақ: " + L.question
+            )}
+
+            <h3>Бүгінгі нәтиже</h3>
+
+            ${list(
+              scores().map((n, i) =>
+                teamNames[i] + ": " + n + " ұпай"
+              )
+            )}
+
+            <h3>Үй тапсырмасы</h3>
+
+            ${L.homework.map((h, i) => `
+              <div class="mini-card">
+                <h3>${i + 1}-тапсырма</h3>
+                <p>${esc(h)}</p>
+              </div>
+            `).join("")}
+
+            <label for="reflection">
+              Рефлексия: бүгін не білдім,
+              қандай дәлел келтіре аламын?
+            </label>
+
+            <textarea
+              id="reflection"
+              rows="4"
+            >${esc(S.reflection)}</textarea>
+
+            <p
+              id="saveStatus"
+              class="muted"
+              role="status"
+            ></p>
+
+            ${sources()}
+
+            <div class="thanks">
+              Назарларыңызға рақмет!
+            </div>
+          `;
+      }
+    }
+
+    function render(scroll = false) {
+      $("content").innerHTML = `
+        <article class="card">
+
+          <span class="stage-time">
+            ${stages[S.page][1]} минут
+          </span>
+
+          <h2>${stages[S.page][0]}</h2>
+
+          ${body()}
+
+        </article>
+      `;
+
+      $("stageTitle").textContent =
+        stages[S.page][0];
+
+      $("pageCount").textContent =
+        (S.page + 1) + " / 8";
+
+      $("progressBar").style.width =
+        ((S.page + 1) / 8 * 100) + "%";
+
+      $("stageNav").innerHTML =
+        stages.map(([name, min], i) => `
+          <button
+            data-page="${i}"
+            ${
+              i === S.page
+                ? 'class="active" aria-current="step"'
+                : ""
+            }
+          >
+            <span>${i + 1}. ${name}</span>
+            <small>${min} мин</small>
+          </button>
+        `).join("");
+
+      ["previous", "previousBottom"].forEach(id => {
+        $(id).disabled = S.page === 0;
+      });
+
+      ["next", "nextBottom"].forEach(id => {
+        $(id).disabled = S.page === 7;
+      });
+
+      scoreboard();
+      save();
+
+      if (scroll) {
+        $("content").scrollIntoView({
+          behavior: "smooth",
+          block: "start"
+        });
+      }
+    }
+
+    function page(n) {
+      S.page = Math.max(0, Math.min(7, n));
+      render(true);
+    }
+
+    ["previous", "previousBottom"].forEach(id => {
+      $(id).onclick = () => page(S.page - 1);
+    });
+
+    ["next", "nextBottom"].forEach(id => {
+      $(id).onclick = () => page(S.page + 1);
+    });
+
+    $("stageNav").onclick = e => {
+      const b = e.target.closest("[data-page]");
+
+      if (b) {
+        page(Number(b.dataset.page));
+      }
+    };
+
+    $("scoreboard").onclick = e => {
+      const b = e.target.closest("[data-bonus]");
+
+      if (!b) return;
+
+      S.bonus[Number(b.dataset.bonus)] += 5;
+      render();
+    };
+
+    $("resetScores").onclick = () => {
+      if (
+        confirm(
+          "Ойын жауаптары мен командалардың ұпайлары нөлден басталсын ба?"
+        )
+      ) {
+        resetGame();
+        render();
+      }
+    };
+
+    $("content").addEventListener(
+      "error",
+      e => {
+        if (e.target.tagName === "IMG") {
+          e.target.hidden = true;
+          e.target.nextElementSibling.hidden = false;
+        }
+      },
+      true
+    );
+
+    $("content").addEventListener("input", e => {
+      if (
+        e.target.id !== "notes" &&
+        e.target.id !== "reflection"
+      ) {
+        return;
+      }
+
+      S[e.target.id] = e.target.value;
+
+      const ok = save();
+
+      if ($("saveStatus")) {
+        $("saveStatus").textContent = ok
+          ? "Осы браузерде сақталды."
+          : "Автоматты сақтау қолжетімсіз. Жазбаңды көшіріп ал.";
+      }
+    });
+
+    $("content").addEventListener(
+      "click",
+      async e => {
+        const b = e.target.closest("button");
+
+        if (!b || b.disabled) return;
+
+        if (b.dataset.answer !== undefined) {
+          if (
+            S.question < L.quiz.length &&
+            S.answers[S.question] === null
+          ) {
+            S.answers[S.question] =
+              Number(b.dataset.answer);
+
+            render();
+          }
+
+          return;
+        }
+
+        switch (b.dataset.action) {
+
+          case "nextQuestion":
+            if (S.answers[S.question] !== null) {
+              S.question++;
+              render();
+            }
+            break;
+
+          case "newGame":
+            resetGame();
+            makeTeams();
+            render();
+            break;
+
+          case "saveRoster": {
+            const names = $("roster").value
+              .split(/\r?\n/)
+              .map(x => x.trim())
+              .filter(Boolean);
+
+            if (names.length < 3) {
+              $("rosterStatus").textContent =
+                "Үш команда үшін кемінде 3 есім жазыңыз.";
+
+              return;
+            }
+
+            if (
+              S.answers.some(x => x !== null) &&
+              !confirm(
+                "Тізім өзгерсе, командалар мен ойын ұпайлары жаңадан басталады. Жалғастыру керек пе?"
+              )
+            ) {
+              return;
+            }
+
+            S.students = names;
+            S.used = [];
+            S.selected = null;
+            S.taskNumber = 0;
+            S.teams = [];
+
+            resetGame();
+            render();
+
+            break;
+          }
+
+          case "pick": {
+            const available = S.students
+              .map((_, i) => i)
+              .filter(i => !S.used.includes(i));
+
+            if (!available.length) return;
+
+            const student = available[
+              Math.floor(
+                Math.random() * available.length
+              )
+            ];
+
+            S.used.push(student);
+
+            S.selected = {
+              student,
+              task: S.taskNumber % L.tasks.length
+            };
+
+            S.taskNumber++;
+
+            render();
+            break;
+          }
+
+          case "resetStudents":
+            S.used = [];
+            S.selected = null;
+            S.taskNumber = 0;
+            render();
+            break;
+
+          case "print":
+            window.print();
+            break;
+
+          case "copy": {
+            const text =
+              L.title +
+              "\n\n" +
+              L.notes.map((n, i) =>
+                (i + 1) + ". " + n
+              ).join("\n\n") +
+              (S.notes ? "\n\n" + S.notes : "");
+
+            try {
+              await navigator.clipboard.writeText(text);
+
+              $("copyStatus").textContent =
+                "Конспект көшірілді.";
+            } catch {
+              $("copyStatus").textContent =
+                "Автоматты көшіру қолжетімсіз. Конспектіні белгілеп, Ctrl+C басыңыз.";
+            }
+
+            break;
+          }
+        }
+      }
+    );
+
+    document.title =
+      L.code + " | " + L.title;
+
+    $("topicTag").textContent =
+      L.code + " · 80 минут";
+
+    $("topicTitle").textContent = L.title;
+    $("topicSubtitle").textContent = L.subtitle;
+
+    $("footerTopic").textContent =
+      "Қазақстан тарихы · " + L.code;
+
+    zoom(S.zoom);
+    timerView();
+    render();
+  });
+  </script>
+
+</body>
+</html>
