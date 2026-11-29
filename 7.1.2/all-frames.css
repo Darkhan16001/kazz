@@ -1,0 +1,185 @@
+/* DARKHAN ALL PAGES FRAME SYSTEM */
+
+#content {
+    color: #f3faff;
+}
+
+/* Әр түсіндірме мәтіні */
+#content .dh-text-frame {
+    display: block !important;
+    background: linear-gradient(
+        135deg, #305779, #234461
+    ) !important;
+
+    border: 2px solid #8bcfff !important;
+    border-left: 6px solid #a8e1ff !important;
+    border-radius: 17px !important;
+
+    padding: 20px 23px !important;
+    margin: 15px 0 24px !important;
+
+    color: #ffffff !important;
+    font-size: clamp(18px, 1.55vw, 23px) !important;
+    line-height: 1.85 !important;
+
+    box-shadow: 0 7px 22px #0003 !important;
+    overflow-wrap: anywhere;
+}
+
+/* Бөлімдердің тақырыптары */
+#content h2,
+#content h3,
+#content h4 {
+    line-height: 1.4 !important;
+    overflow-wrap: anywhere;
+}
+
+#content h3 {
+    color: #ffdb8c !important;
+    font-weight: 800 !important;
+}
+
+/* Түсіндірменің бөлімшелері */
+#content .dh-section-frame {
+    border: 1px solid #77aed7 !important;
+    border-radius: 18px !important;
+    padding: 20px !important;
+    margin: 18px 0 !important;
+    background: #203e5b !important;
+    box-shadow: 0 5px 18px #0002 !important;
+}
+
+/* Жеке тапсырмалар */
+#content .writing-task,
+#content .task-card,
+#content .task,
+#content .exercise {
+    border: 2px solid #80ebc2 !important;
+    border-left: 6px solid #a0ffd5 !important;
+    background: #21483f !important;
+    color: #f2fff9 !important;
+    border-radius: 17px !important;
+    padding: 19px !important;
+    margin-bottom: 18px !important;
+    box-shadow: 0 6px 20px #0002 !important;
+}
+
+/* Сұрақтар */
+#content .question,
+#content .quiz-question,
+#content .statement {
+    border: 2px solid #87c9fa !important;
+    background: #2a4c6d !important;
+    border-radius: 16px !important;
+    padding: 18px !important;
+    margin-bottom: 16px !important;
+    color: #fff !important;
+}
+
+/* Конспект */
+#content .notebook,
+#content .notes,
+#content .note-card {
+    border: 2px solid #8ecafa !important;
+    border-radius: 18px !important;
+    background: #234661 !important;
+    padding: 20px !important;
+}
+
+/* Анықтамалар мен маңызды ойлар */
+#content .highlight,
+#content .notice,
+#content .definition,
+#content .info-box {
+    border: 2px solid #f2c979 !important;
+    border-left: 6px solid #ffdb8e !important;
+    background: #3e392b !important;
+    color: #fff7e7 !important;
+    border-radius: 16px !important;
+    padding: 19px !important;
+    margin: 16px 0 !important;
+}
+
+/* Командалық ойын */
+#content .team,
+#content .game-box,
+#content .game-card {
+    border: 2px solid #8abce7 !important;
+    background: #213e59 !important;
+    border-radius: 18px !important;
+    padding: 20px !important;
+}
+
+/* Кестелер */
+#content table {
+    border-collapse: separate !important;
+    border-spacing: 0 !important;
+    width: 100%;
+}
+
+#content th {
+    background: #386d96 !important;
+    color: white !important;
+}
+
+#content td {
+    background: #2b506f !important;
+    color: #f6fbff !important;
+}
+
+#content td,
+#content th {
+    border: 1px solid #85bde4 !important;
+    padding: 14px !important;
+}
+
+/* Дайын рамкалардың ішінде қос рамка болмауы үшін */
+#content .writing-task .dh-text-frame,
+#content .question .dh-text-frame,
+#content .quiz-question .dh-text-frame,
+#content .notebook .dh-text-frame,
+#content .highlight .dh-text-frame,
+#content .notice .dh-text-frame,
+#content .team .dh-text-frame,
+#content .game-box .dh-text-frame,
+#content .task-card .dh-text-frame,
+#content .task .dh-text-frame,
+#content .exercise .dh-text-frame {
+    background: transparent !important;
+    border: none !important;
+    padding: 0 !important;
+    margin: 8px 0 !important;
+    box-shadow: none !important;
+}
+
+/* Батырмалар */
+#content button,
+#controlPanel button,
+.sidebar button {
+    border-radius: 11px;
+    font-weight: 700;
+}
+
+/* Қысқа мәтіндер де анық көрінсін */
+#content p,
+#content li {
+    color: #f5faff;
+    line-height: 1.8;
+}
+
+/* Телефон мен шағын экран */
+@media (max-width: 700px) {
+    #content .dh-text-frame,
+    #content .dh-section-frame {
+        padding: 14px !important;
+        font-size: 18px !important;
+    }
+}
+
+@media print {
+    #content .dh-text-frame,
+    #content .dh-section-frame {
+        box-shadow: none !important;
+        break-inside: avoid;
+    }
+}
