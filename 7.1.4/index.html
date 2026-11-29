@@ -15,9 +15,9 @@
 
   <title>Қазақстан тарихы · Интерактивті сабақ</title>
 
-  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="style.css?v=20261129-left-homework-1">
 
-  <script src="script.js" defer></script>
+  <script src="script.js?v=20261129-left-homework-1" defer></script>
 </head>
 
 <body>
@@ -1182,8 +1182,7 @@
       }
     });
 
-    $("content").addEventListener(
-      "click",
+    document.addEventListener("click",
       async e => {
         const b = e.target.closest("button");
 
@@ -1332,5 +1331,9 @@
   });
   </script>
 
+
+<!-- DARKHAN_LEFT_CONTROLS_START -->
+<script src="left-controls.js?v=20261129-left-homework-1" defer></script>
+<!-- DARKHAN_LEFT_CONTROLS_END -->
 </body>
 </html>

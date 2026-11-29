@@ -793,3 +793,154 @@ textarea::placeholder {
     break-inside: avoid;
   }
 }
+
+/* DARKHAN_LEFT_CONTROLS_START */
+
+.darkhan-left-controls .layout {
+  grid-template-columns: 340px minmax(0, 1fr);
+}
+
+.darkhan-left-controls .main {
+  grid-column: 2;
+  grid-row: 1;
+}
+
+.darkhan-left-controls #controlPanel {
+  grid-column: 1;
+  grid-row: 1;
+}
+
+.darkhan-left-controls #togglePanel {
+  width: 100%;
+  margin: 0 0 16px;
+}
+
+.darkhan-left-controls .bottom-nav {
+  display: none !important;
+}
+
+.darkhan-left-controls .left-stage-controls {
+  padding: 16px 0;
+}
+
+.darkhan-left-controls .left-stage-controls h4 {
+  color: var(--gold);
+  margin: 0 0 12px;
+  font-size: 15px;
+  line-height: 1.5;
+}
+
+.darkhan-left-controls .left-stage-context {
+  font-size: 14px;
+  line-height: 1.65;
+  overflow-wrap: anywhere;
+}
+
+.darkhan-left-controls .left-stage-context p {
+  margin: 0 0 12px;
+}
+
+.darkhan-left-controls .left-stage-context p:first-child {
+  color: var(--gold);
+  font-weight: 700;
+}
+
+.darkhan-left-controls .left-stage-actions {
+  display: grid;
+  gap: 10px;
+}
+
+.darkhan-left-controls .left-stage-actions button {
+  width: 100%;
+  margin: 0;
+  padding: 12px;
+  font-size: 14px;
+  line-height: 1.55;
+  text-align: left;
+}
+
+.darkhan-left-controls .left-stage-actions .answer-option {
+  font-size: 15px;
+}
+
+.darkhan-left-controls .left-controls-restore,
+.darkhan-left-controls .left-controls-backdrop {
+  display: none;
+}
+
+.darkhan-left-controls.panel-hidden .layout {
+  grid-template-columns: minmax(0, 1fr);
+}
+
+.darkhan-left-controls.panel-hidden .main {
+  grid-column: 1;
+}
+
+.darkhan-left-controls.panel-hidden #controlPanel {
+  display: none;
+}
+
+.darkhan-left-controls.panel-hidden .left-controls-restore {
+  display: block;
+  position: fixed;
+  left: 14px;
+  bottom: 14px;
+  z-index: 1101;
+  border-color: var(--gold);
+  box-shadow: 0 6px 24px #0006;
+  font-weight: 700;
+}
+
+@media (max-width: 950px) {
+  .darkhan-left-controls .layout {
+    display: block;
+  }
+
+  .darkhan-left-controls #controlPanel {
+    position: fixed;
+    left: 0;
+    top: 0;
+    bottom: 0;
+
+    width: min(360px, 90vw);
+    height: 100dvh;
+    max-height: 100dvh;
+
+    z-index: 1100;
+    overflow-y: auto;
+
+    border-radius: 0 18px 18px 0;
+    overscroll-behavior: contain;
+    box-shadow: 10px 0 40px #0005;
+  }
+
+  .darkhan-left-controls.left-drawer-open {
+    overflow: hidden;
+  }
+
+  .darkhan-left-controls.left-drawer-open .left-controls-backdrop {
+    display: block;
+    position: fixed;
+    inset: 0;
+    z-index: 1099;
+    background: #0008;
+  }
+}
+
+@media print {
+  .darkhan-left-controls #controlPanel,
+  .darkhan-left-controls .left-controls-restore,
+  .darkhan-left-controls .left-controls-backdrop {
+    display: none !important;
+  }
+
+  .darkhan-left-controls .layout {
+    display: block !important;
+  }
+
+  .darkhan-left-controls.left-drawer-open {
+    overflow: visible;
+  }
+}
+
+/* DARKHAN_LEFT_CONTROLS_END */
